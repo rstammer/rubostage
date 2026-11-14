@@ -31,6 +31,20 @@ RSpec.describe Song do
     expect(build(:song, :manual, title: nil).display_title).to eq("Neuer Song")
   end
 
+  describe "its chord shapes" do
+    it "lists every chord of the sheet once, in the order they first come" do
+      song = create(:song, :ready)
+      song.update!(sheet: song.sheet.merge("sections" => [{"name" => "Verse", "bars" => [["E"], ["B", "E"], [], ["C#m"]]}]))
+      expect(song.chord_shapes.map { |chord, shape| [chord, shape.to_s] })
+        .to eq([["E", "022100"], ["B", "x24442"], ["C#m", "x42120"]])
+    end
+
+    it "fingers them in the tuning of the riffs" do
+      song = create(:song, :ready, riff_track: {"tuning" => "drop_d"})
+      expect(song.chord_shape("E").to_s).not_to eq("022100")
+    end
+  end
+
   describe "its code" do
     let(:song) { create(:song, :ready, code: nil) }
 

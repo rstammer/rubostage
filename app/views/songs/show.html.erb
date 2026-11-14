@@ -95,27 +95,55 @@
     </ol>
   </section>
 
-  <section class="mt-14 grid gap-6 md:grid-cols-2">
+  <% shapes = @song.chord_shapes %>
+  <% if shapes.any? %>
+    <section class="sheet mt-14 p-5 sm:p-7">
+      <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+        <h3 class="text-2xl">Griffe</h3>
+        <% unless @song.tuning == "standard" %>
+          <p class="text-muted">Stimmung <%= Tab.labels(@song.tuning).reverse.join(" ") %></p>
+        <% end %>
+      </div>
+      <ul class="mt-4 flex flex-wrap gap-x-7 gap-y-5">
+        <% shapes.each do |chord, shape| %>
+          <li class="flex flex-col items-center gap-1">
+            <span class="font-display text-3xl leading-none"><%= chord %></span>
+            <%= chord_diagram(chord, shape, css: "w-20") %>
+          </li>
+        <% end %>
+      </ul>
+    </section>
+  <% end %>
+
+  <%# Side by side only when the middle is wide enough, whatever the sidebars
+      leave of the window. %>
+  <div class="@container mt-14">
+  <section class="grid gap-6 @2xl:grid-cols-2">
     <% sheet.sections.each_with_index do |section, section_index| %>
       <article class="sheet p-5 sm:p-7">
         <h3 class="text-2xl"><%= section.name %></h3>
         <div class="mt-3 grid grid-cols-4 border-l-2 border-ink/25">
           <% position = 0 %>
           <% section.bars.each do |bar| %>
-            <div class="flex min-w-0 flex-wrap items-baseline gap-x-2 border-r-2 border-ink/25 px-2 py-3 font-display text-3xl sm:px-3 xl:text-4xl">
-              <% if bar.empty? %>
-                <span class="text-muted" title="Akkord davor klingt weiter"><%= SongSheet::Section::HOLD %></span>
-              <% end %>
-              <% bar.each do |chord| %>
-                <span id="chord-<%= section_index %>-<%= position %>"><%= chord %></span>
-                <% position += 1 %>
-              <% end %>
+            <%# Each bar is a size container: long chords like "Am7/G" shrink to fit
+                the bar instead of running into the next one. %>
+            <div class="@container min-w-0 border-r-2 border-ink/25 px-1.5 py-3 sm:px-2">
+              <div class="flex flex-wrap items-baseline gap-x-[0.25em] font-display text-[min(2.25rem,40cqw)] leading-tight">
+                <% if bar.empty? %>
+                  <span class="text-muted" title="Akkord davor klingt weiter"><%= SongSheet::Section::HOLD %></span>
+                <% end %>
+                <% bar.each do |chord| %>
+                  <span id="chord-<%= section_index %>-<%= position %>"><%= chord %></span>
+                  <% position += 1 %>
+                <% end %>
+              </div>
             </div>
           <% end %>
         </div>
       </article>
     <% end %>
   </section>
+  </div>
 
   <% unless @song.arrangement_status == "pending" %>
     <% again = @song.arrangement.present? %>

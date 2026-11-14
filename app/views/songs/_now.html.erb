@@ -6,6 +6,9 @@
     <p class="text-xl opacity-80"><%= now.section %></p>
     <div class="mt-1 flex flex-wrap items-baseline gap-x-12 gap-y-2">
       <span class="font-display text-[7rem] leading-none sm:text-[12rem]"><%= now.chord %></span>
+      <% if (shape = now.song.chord_shape(now.chord)) %>
+        <%= chord_diagram(now.chord, shape, css: "w-24 self-center sm:w-32") %>
+      <% end %>
       <span class="text-3xl opacity-80 sm:text-5xl">dann <span class="font-display opacity-100"><%= now.next_chord %></span></span>
     </div>
     <style>

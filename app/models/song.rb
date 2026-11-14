@@ -68,6 +68,27 @@ class Song < ApplicationRecord
     RiffTrack.from_h(riff_track) if riff_track.present?
   end
 
+  # Every chord of the sheet once, in the order they first come, with how
+  # to finger it: [chord text, ChordShape].
+  def chord_shapes
+    texts = lead_sheet.sections.flat_map { |section| section.bars.flatten.map(&:to_s) }.uniq
+    texts.filter_map { |text| (shape = chord_shape(text)) && [text, shape] }
+  end
+
+  def chord_shape(text)
+    @chord_shapes ||= {}
+    return @chord_shapes[text] if @chord_shapes.key?(text)
+
+    @chord_shapes[text] = ChordShape.for(ChordSymbol.parse(text), tuning: tuning)
+  rescue ChordSymbol::Invalid
+    nil
+  end
+
+  # The guitar's tuning: the riffs' when there are any, else standard.
+  def tuning
+    riffs&.tuning || "standard"
+  end
+
   def groove
     Groove.new(lead_sheet, song_id: id, osc_port: Rails.application.config.x.osc_port,
       arrangement: full_arrangement, riffs: riffs)

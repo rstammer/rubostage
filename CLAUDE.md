@@ -47,6 +47,14 @@ von der KI (Wunsch, `origin: "wish"`) oder aus dem leeren Editor
    **Takt** pro Song (`sheet["beats"]`, 4 oder 2): bestimmt nur die Akkorddauer;
    die Rhythmusmuster laufen weiter in 16er-Zyklen (`slot % 16`). Echtes 3/4
    bräuchte 12er-Muster — bewusst noch nicht gebaut.
+9. **Griffbilder** (`ChordShape`, `ChordDiagramsHelper#chord_diagram`): auf
+   der Songseite eine Leiste „Griffe“ (jeder Akkord einmal, `Song#chord_shapes`),
+   beim Spielen groß neben dem Akkord in „Jetzt“. Gängige offene Griffe aus
+   `ChordShape::STOCK` (nur Standardstimmung), alles andere sucht
+   `ChordShape::Search` auf dem Griffbrett: Bass auf der tiefsten klingenden
+   Saite, alle Töne (Quinte bei 4+ Tönen optional), Spanne ≤ 3 Bünde,
+   ≤ 4 Finger (Barré zählt als einer), Leersaiten bevorzugt. Stimmung =
+   die der Riffs (`Song#tuning`). SVG in `currentColor`, also in beiden Themes.
 6. **Code eingefroren:** `songs.code` wird gespielt und nur bei Änderungen
    neu gebaut (`Song#rebuild_code!`: Speichern, Arrangieren, „Code neu bauen“).
 7. Jeder Code-Bau legt den Song in den **Song-Ordner** (`Setting.songs_root`,

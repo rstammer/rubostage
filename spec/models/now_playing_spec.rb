@@ -19,6 +19,11 @@ RSpec.describe NowPlaying do
     expect(now.section).to eq("Verse")
   end
 
+  it "shows the fingering of the chord that plays" do
+    html = ApplicationController.render(partial: "songs/now", locals: {now: described_class.new(song, 1)})
+    expect(html).to include('aria-label="Griff C#m: x42120"')
+  end
+
   it "knows which position of the form is playing" do
     expect(described_class.new(song, 1).form_position).to eq(0)
     expect(described_class.new(song, 2).form_position).to eq(1)

@@ -53,6 +53,12 @@ RSpec.describe "Songs", type: :request do
       expect(response.body).to include("C#m", "122", 'id="chord-0-1"', 'id="now_playing"')
     end
 
+    it "shows how to finger each chord of the song" do
+      song = create(:song, :ready)
+      get song_path(song)
+      expect(response.body).to include("Griffe", 'aria-label="Griff C#m: x42120"', 'aria-label="Griff B: x24442"')
+    end
+
     it "marks a held bar with % and numbers only the chords that sound" do
       song = create(:song, :ready)
       song.update!(sheet: song.sheet.merge("sections" => [{"name" => "Verse", "bars" => [["B"], [], ["E"]]}]))
