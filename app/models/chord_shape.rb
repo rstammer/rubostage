@@ -23,10 +23,25 @@ class ChordShape
   attr_reader :frets
 
   def self.for(chord, tuning: "standard")
-    stock = STOCK[chord.text] if tuning.to_s == "standard"
-    return parse(stock) if stock
+    if tuning.to_s == "standard"
+      stock = STOCK[chord.text]
+      return parse(stock) if stock
+      return power(chord) if chord.intervals == [0, 7] && chord.bass == chord.root
+    end
 
     Search.new(chord, Tab::TUNINGS.fetch(tuning.to_s)).best
+  end
+
+  # Root, fifth and octave on three neighbouring strings, rooted on the low
+  # E, A or D string, wherever that sits lowest on the neck.
+  def self.power(chord)
+    open = Tab::TUNINGS.fetch("standard")
+    string, fret = (0..2).map { |s| [s, (chord.root - open[s]) % 12] }.min_by { |s, f| [f, s] }
+    frets = Array.new(6)
+    frets[string] = fret
+    frets[string + 1] = fret + 2
+    frets[string + 2] = fret + 2 + ((string + 2 == 4) ? 1 : 0)
+    new(frets)
   end
 
   def self.parse(text)

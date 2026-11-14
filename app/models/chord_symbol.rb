@@ -53,8 +53,17 @@ class ChordSymbol
     (NOTE_NAMES.fetch(letter) + ACCIDENTALS.fetch(accidental)) % 12
   end
 
+  # Notes an add list puts on top: "Am(add9,add11)", "Emadd9".
+  ADDED = {"2" => 2, "4" => 5, "6" => 9, "9" => 14, "11" => 17, "13" => 21}.freeze
+  ADD_LIST = /\A(.*?)\(?((?:add(?:#{ADDED.keys.join("|")})[,\s]*)+)\)?\z/
+
   def self.intervals_for(quality, text)
     return QUALITIES[quality] if QUALITIES.key?(quality)
+
+    if (match = ADD_LIST.match(quality))
+      added = match[2].scan(/add(\d+)/).flatten.map { |number| ADDED.fetch(number) }
+      return (intervals_for(match[1], text) + added).uniq
+    end
     raise Invalid, "not a chord: #{text.inspect}" unless QUALITY_START.match?(quality)
 
     (quality.start_with?("m") && !quality.start_with?("maj")) ? QUALITIES["m"] : QUALITIES[""]

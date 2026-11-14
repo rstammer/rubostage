@@ -31,8 +31,22 @@ RSpec.describe ChordSymbol do
     expect(parse("F#").bass).to eq(6)
   end
 
+  it "adds the notes an add list names, on top of the chord before it" do
+    expect(parse("Am(add9,add11)").pitch_classes).to eq([9, 0, 4, 11, 2])
+    expect(parse("Cm(add11)").intervals).to eq([0, 3, 7, 17])
+    expect(parse("Emadd9").intervals).to eq([0, 3, 7, 14])
+    expect(parse("G7(add13)").intervals).to eq([0, 4, 7, 10, 21])
+    expect(parse("D(add4)").intervals).to eq([0, 4, 7, 5])
+  end
+
+  it "keeps a slash bass under an add list" do
+    chord = parse("Am(add9,add11)/G")
+    expect(chord.bass).to eq(7)
+    expect(chord.pitch_classes).to include(11, 2)
+  end
+
   it "falls back to the triad on a quality it does not know" do
-    expect(parse("Cm(add11)").intervals).to eq([0, 3, 7])
+    expect(parse("Cm(b13)").intervals).to eq([0, 3, 7])
   end
 
   it "refuses something that is not a chord" do

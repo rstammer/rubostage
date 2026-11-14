@@ -20,6 +20,14 @@ RSpec.describe ChordShape do
     end
   end
 
+  describe "power chords" do
+    {"E5" => "022xxx", "A5" => "x022xx", "D5" => "xx023x", "C5" => "x355xx", "G5" => "355xxx", "F#5" => "244xxx"}.each do |chord, frets|
+      it "fingers #{chord} as root, fifth and octave on neighbouring strings: #{frets}" do
+        expect(shape(chord).to_s).to eq(frets)
+      end
+    end
+  end
+
   describe "a chord without a stock shape" do
     %w[Am9 Am7/G G6 Bbmaj7 F#m7b5 C#m Ebsus2 Abadd9].each do |chord|
       it "finds a playable shape for #{chord}" do
