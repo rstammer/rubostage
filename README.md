@@ -335,10 +335,10 @@ and the lyrics in them are made up for the purpose.
 
 ## Origin
 
-rubostage grew out of [mcblinded](https://github.com/rstammer/mcblinded), the
-new incarnation of the band Blackminded, where it started as `stage/`. It now
-stands on its own and works for any band, or for one person with a guitar on a
-street corner.
+rubostage grew out of [blackminded](https://github.com/rstammer/blackminded)
+(then called mcblinded), which keeps the songs of the band blackminded in
+digital form, where it started as `stage/`. It now stands on its own and works
+for any band, or for one person with a guitar on a street corner.
 
 ## License
 

@@ -5,9 +5,9 @@ sich einen Song, die App macht daraus sofort eine Begleitung in Sonic Pi —
 **Robin singt und spielt Gitarre selbst dazu.** Die App zeigt Form und Akkorde,
 keine Original-Songtexte.
 
-Entstanden als `stage/` im Band-Repo `mcblinded`, 2026-10-20 in ein eigenes
+Entstanden als `stage/` im Band-Repo `mcblinded` (heute `blackminded`), 2026-10-20 in ein eigenes
 Repo gezogen (Historie mitgenommen). rubostage ist **bandunabhängig**: Was für
-Blackminded/mcblinded spezifisch ist, gehört nach `mcblinded`, nicht hierher.
+blackminded-spezifisch ist, gehört ins Band-Repo `blackminded`, nicht hierher.
 Die einzige Brücke ist der Song-Ordner (Einstellungen).
 
 ## Ablauf
@@ -140,7 +140,7 @@ und roten Pilotlampen; „Jetzt"-Anzeige und Wunschfeld = Bespannung mit Keder
 ## Starten
 
 ```bash
-tail -f /dev/null | SONGS_ROOT=../mcblinded/songs PORT=4567 bin/dev
+tail -f /dev/null | SONGS_ROOT=../blackminded/songs PORT=4567 bin/dev
 ```
 
 - Port 3000 ist oft von Robins trendence-Puma belegt → **4567**.

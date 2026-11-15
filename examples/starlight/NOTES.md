@@ -1,7 +1,7 @@
 # starlight
 
 Cover von **Muse — „Starlight"** (Black Holes and Revelations, 2006). Kein
-Blackminded-Song, sondern ein Play-Along zum Draufspielen.
+blackminded-Song, sondern ein Play-Along zum Draufspielen.
 
 ## Quellen
 
