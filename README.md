@@ -173,7 +173,7 @@ Ollama.
 ## Requirements
 
 - macOS (Sonic Pi is started with `open -a`, fonts are macOS system fonts)
-- Ruby 3.4.7 and SQLite
+- Ruby 4.0.10 and SQLite
 - [Sonic Pi 5](https://sonic-pi.net): `brew install --cask sonic-pi`
 - [Claude Code](https://claude.com/claude-code), logged in, for `claude -p`, or any other LLM (see [Bring your own LLM](#bring-your-own-llm))
 
