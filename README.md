@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/song-blonde.jpg" alt="A song playing in rubostage: the lyrics on the left, the current chord big in the grille panel, the footswitches below, and the transport bar under the control bar" width="820">
+  <img src="docs/song-light.jpg" alt="A song playing in rubostage: the repertoire on the left, the current chord big on a red block with how to finger it, the transport buttons and the form as coloured keys below, the chat with Claude on the right" width="820">
 </p>
 
 ---
@@ -42,15 +42,20 @@ play.
   builds the band around it. Any song can be arranged again, with a wish like
   "quieter, reggae in the chorus".
 - **A lead sheet that follows.** Sonic Pi reports every chord change. The page
-  shows the current chord big, the next one small, and marks the part of the
-  form you are in. Your lyrics stay in view in a column on the left.
+  shows the current chord big with how to finger it, the next one small, and
+  marks the part of the form you are in. Every part has its own colour, in
+  the form and over its chords, so you read the form at a glance. Your lyrics
+  stay in view in a column on the left.
 - **Steer it while you play.** Repeat the part, skip to the next, jump
   anywhere in the form, play the ending, or loop the whole form endlessly.
   Every command lands cleanly at a section boundary, and the transport bar
-  keeps the footswitches at hand on every page.
+  keeps the transport buttons at hand on every page.
 - **Fix what the AI got wrong.** Edit title, key, tempo, form, chords, and per
   section the groove, energy, swing and guitar style. Add guitar and bass
   riffs as plain ASCII tabs. Saving while the song plays updates it in place.
+- **Talk it over.** A chat with Claude sits next to every song. Ask for more
+  drive in the chorus or a darker key and Claude changes the song itself;
+  every change can be undone.
 - **Works offline.** Every song you have made plays again without a network.
   Only new requests and arrangements need the AI.
 - **Take it home.** Every song lands in a songs folder of your choice as a
@@ -62,7 +67,7 @@ The start page is your repertoire: a compact wish field on top, every song
 below, wished for or written by hand. *+ Neuer Song* opens an empty editor.
 
 <p align="center">
-  <img src="docs/repertoire.jpg" alt="The repertoire: the wish field on top, then the list of songs with key, tempo and an edit button, a hand-written song among the covers" width="820">
+  <img src="docs/repertoire.jpg" alt="The repertoire: the wish field as a red block on top, then the list of songs with key, tempo and an edit button, own songs among the covers" width="820">
 </p>
 
 The editor is the heart of rubostage. A song is a skeleton (key, tempo, bar
@@ -70,7 +75,7 @@ length, sections, chords, form) plus, optionally, an arrangement. Whether the
 AI wrote the skeleton or you did makes no difference from there on.
 
 <p align="center">
-  <img src="docs/editor.jpg" alt="The editor: a section with its chords, how the band plays it, and a guitar riff as tab, ticked on next to an unticked bass riff" width="820">
+  <img src="docs/editor.jpg" alt="The editor: title, key and tempo, then the form as a row of coloured keys to drag into order, one colour per part" width="820">
 </p>
 
 Chords are written the way a chart writes them:
@@ -84,9 +89,21 @@ holds the chord before it. A song's bars are **4/4** or **2/4**: in 2/4 the
 chords change every two beats while the band keeps playing its patterns in
 fours, so a slow song can change chords often without sounding rushed.
 
+## The look
+
+rubostage is flat and square: white, black and one red, no rounded corners,
+no shadows. Red always means *now* or *go*: the chord that sounds, the part
+that plays, the button that starts. The other colours belong to the parts of
+a song, one each, like bricks. The switch on the right of the top bar flips
+between light and dark.
+
+<p align="center">
+  <img src="docs/song-dark.jpg" alt="The same song playing, in the dark theme" width="820">
+</p>
+
 ## The control bar
 
-Across the top sits an amp's control plate with three pilot lamps:
+Across the top sit three lamps, small squares that turn red:
 
 | Lamp | Lit | Blinking |
 |------|-----|----------|
@@ -94,20 +111,15 @@ Across the top sits an amp's control plate with three pilot lamps:
 | **Song** | Sonic Pi is reporting chords, with the song title next to it | — |
 | **KI** | the AI is writing a chart or an arrangement | — |
 
-The switch on the right flips between the two amps the design is modelled on:
-**Blonde** (light) and **Blackface** (dark).
+Once a song has been started, a second bar appears below: the **transport
+bar** with *Spielen*, *Stopp*, *Nochmal*, *Weiter*, *Schluss* and *Endlos* for
+that song. It stays on every page, also after the song stopped, so you can
+look at another song or edit one while the band keeps playing, and start it
+again from anywhere. *Endlos* latches and turns yellow: while it is on, the
+form starts again from the top instead of ending.
 
-Once a song has been started, a second bar appears below, black like a
-pedalboard: the **transport bar** with *Spielen*, *Stopp*, *Nochmal*,
-*Weiter*, *Schluss* and *Endlos* for that song. It stays on every page, also
-after the song stopped, so you can look at another song or edit one while
-the band keeps playing, and start it again from anywhere. *Endlos* latches
-like an amp switch: while it is on, the form starts again from the top
-instead of ending.
-
-<p align="center">
-  <img src="docs/song-blackface.jpg" alt="The same song playing, in the dark Blackface theme" width="820">
-</p>
+The left sidebar holds the repertoire and the lyrics of the song in front. It
+does not scroll: both are dealt out over pages that fit its height.
 
 ## How it works
 
@@ -209,7 +221,7 @@ guitar for long.
 
 ### MIDI foot controller (planned)
 
-The footswitches on the page are meant to become real ones: a MIDI foot
+The transport buttons on the page are meant to become real footswitches: a MIDI foot
 controller sending the same commands, so both hands stay on the guitar. This is
 planned but **not built or tried yet**. A pedal that sends plain keystrokes
 should already work with the keys above, since the page only listens for
@@ -330,8 +342,8 @@ Specs cover everything that is plain Ruby: lead sheets, arrangements, grooves,
 tabs, the editor, export, the OSC client. Sound is checked by ear, and by
 recording takes with `bin/play --record`.
 
-The screenshots in `docs/` come from a demo instance with its own database,
-and the lyrics in them are made up for the purpose.
+The screenshots in `docs/` show the songs of
+[this repertoire](https://github.com/rstammer/songs); no lyrics are in them.
 
 ## Origin
 
