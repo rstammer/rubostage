@@ -31,4 +31,26 @@ RSpec.describe SonicPiApp do
       expect(env.values.compact).to be_empty
     end
   end
+
+  context "on a server, where sonic-pi-headless keeps Sonic Pi" do
+    before { allow(SonicPi).to receive(:headless?).and_return(true) }
+
+    it "is starting while the chain boots or restarts" do
+      %w[booting restarting].each do |state|
+        allow(SonicPi).to receive(:headless_state).and_return(state)
+        expect(described_class.state).to eq(:starting)
+      end
+    end
+
+    it "is off when the supervisor is gone" do
+      allow(SonicPi).to receive(:headless_state).and_return("stopped")
+      expect(described_class.state).to eq(:off)
+    end
+
+    it "does not try to open an app" do
+      allow(described_class).to receive(:system)
+      described_class.launch
+      expect(described_class).not_to have_received(:system)
+    end
+  end
 end

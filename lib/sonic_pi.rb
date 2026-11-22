@@ -10,15 +10,23 @@
 #
 # Port and token change on every Sonic Pi restart, so they are read fresh from
 # the spider-server process arguments each time.
+#
+# On a server there is no Sonic Pi app: bin/sonic-pi-headless keeps the server
+# on fixed ports and writes its state to the file SONIC_PI_STATUS names. With
+# that set, the state file says whether Sonic Pi is there, and the token comes
+# from SONIC_PI_TOKEN.
 
 require "digest"
+require "json"
 require "socket"
 require "tmpdir"
 
 class SonicPi
   HOST = "127.0.0.1" # not "localhost": the server is IPv4-only, see above
 
-  def self.running
+  def self.running(env = ENV)
+    return headless(env) if headless?(env)
+
     line = `ps -Ao args=`.lines.find do |l|
       l.include?("spider-server.rb") && !l.include?("ps -Ao")
     end
@@ -30,6 +38,29 @@ class SonicPi
 
     new(args[1].to_i, args[6].to_i)
   end
+
+  def self.headless?(env = ENV) = !env["SONIC_PI_STATUS"].to_s.empty?
+
+  # "booting", "ready", "restarting" or "stopped"; nil before the supervisor
+  # has written anything.
+  def self.headless_state(env = ENV)
+    headless_status(env)&.fetch("state", nil)
+  end
+
+  def self.headless(env)
+    status = headless_status(env)
+    return nil unless status && status["state"] == "ready"
+
+    new(status.dig("ports", "spider").to_i, Integer(env.fetch("SONIC_PI_TOKEN")))
+  end
+
+  def self.headless_status(env)
+    JSON.parse(File.read(env.fetch("SONIC_PI_STATUS")))
+  rescue SystemCallError, JSON::ParserError
+    nil
+  end
+
+  private_class_method :headless, :headless_status
 
   attr_reader :port, :token
 

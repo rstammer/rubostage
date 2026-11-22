@@ -1,0 +1,13 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Keeps Sonic Pi running on a server, without GUI and without its daemon:
+# sound card in software, engine, language server and, if asked for, the
+# stream into the browser. See lib/sonic_pi_headless.rb for the environment
+# it reads.
+#
+#   SONIC_PI_ROOT=/opt/sp/usr/share/sonic-pi SONIC_PI_TOKEN=1234567 bin/sonic-pi-headless
+
+require_relative "../lib/sonic_pi_headless"
+
+SonicPiHeadless.new.run
