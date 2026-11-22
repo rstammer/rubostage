@@ -10,6 +10,16 @@ module ApplicationHelper
     loop: '<path d="M7 8a4 4 0 1 0 0 8c2.2 0 3.4-1.8 5-4s2.8-4 5-4a4 4 0 1 1 0 8c-2.2 0-3.4-1.8-5-4s-2.8-4-5-4z" fill="none" stroke="currentColor" stroke-width="2.4"/>'
   }.freeze
 
+  BRICKS = 5
+
+  # The colour of a part: one per part of the song, in the order the parts
+  # stand, so the form reads as a row of bricks and each chart carries the
+  # colour of its key.
+  def brick_class(parts, name)
+    index = parts.index(name)
+    "brick-#{(index + 1) % BRICKS}" if index
+  end
+
   # The same symbols, small, for the buttons in the transport bar.
   def transport_icon(icon)
     tag.svg(FOOTSWITCH_ICONS.fetch(icon).html_safe, viewBox: "0 0 24 24", class: "size-3.5", fill: "currentColor", aria: {hidden: true})

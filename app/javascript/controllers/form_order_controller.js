@@ -4,8 +4,14 @@ import { Controller } from "@hotwired/stimulus"
 // section at the end. Every change writes the names, comma separated, into
 // the hidden field the server reads. The palette follows the section names
 // below, and renaming a section renames its keys.
+const BRICKS = ["brick-1", "brick-2", "brick-3", "brick-4", "brick-0"]
+
 export default class extends Controller {
   static targets = ["input", "list", "item", "label", "template", "palette", "section", "empty"]
+
+  connect() {
+    this.paint()
+  }
 
   pick(event) {
     this.dragged = event.currentTarget
@@ -68,12 +74,29 @@ export default class extends Controller {
     this.paletteTarget.replaceChildren(label, ...names.map((name) => {
       const button = document.createElement("button")
       button.type = "button"
-      button.className = "ring-button !px-3 !py-1 !text-base"
+      button.className = `ring-button !px-3 !py-1 !text-base ${this.brick(names, name)}`
       button.dataset.action = "form-order#add"
       button.dataset.name = name
       button.textContent = `+ ${name}`
       return button
     }))
+    this.paint()
+  }
+
+  // Each part has the colour of its section, as on the song's page: one of
+  // five bricks, in the order the sections stand.
+  paint() {
+    const names = [...new Set(this.sectionTargets.map((input) => input.value.trim()).filter(Boolean))]
+    this.itemTargets.forEach((item) => {
+      item.classList.remove(...BRICKS)
+      const brick = this.brick(names, item.dataset.name)
+      if (brick) item.classList.add(brick)
+    })
+  }
+
+  brick(names, name) {
+    const index = names.indexOf(name)
+    return index < 0 ? "" : BRICKS[index % BRICKS.length]
   }
 
   key(name) {
@@ -91,5 +114,6 @@ export default class extends Controller {
   write() {
     this.inputTarget.value = this.itemTargets.map((item) => item.dataset.name).join(", ")
     this.emptyTarget.hidden = this.itemTargets.length > 0
+    this.paint()
   }
 }

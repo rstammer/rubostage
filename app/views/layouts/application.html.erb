@@ -18,20 +18,17 @@
   <body class="min-h-screen" data-controller="theme">
     <header class="sticky top-0 z-40">
     <nav class="control-bar" aria-label="Kontrollleiste">
-      <div class="flex items-center gap-x-6 gap-y-3 px-4 py-3 sm:px-6">
-        <%= link_to root_path, class: "flex shrink-0 items-center gap-3" do %>
-          <%= image_tag "logo.svg", alt: "", class: "h-11 w-auto drop-shadow" %>
-          <span class="nameplate">rubostage</span>
-        <% end %>
-        <div class="min-w-0 flex-1">
+      <div class="flex items-stretch gap-x-6 pr-4 sm:pr-6">
+        <%= link_to "rubostage", root_path, class: "nameplate" %>
+        <div class="min-w-0 flex-1 self-center py-2">
           <%= render "controls/panel", panel: ControlPanel.new %>
         </div>
-        <%= link_to "Einstellungen", settings_path, class: "panel-button shrink-0" %>
-        <button type="button" class="flex shrink-0 items-center gap-2" data-action="theme#toggle"
-                aria-label="Amp wechseln: Blonde (hell) oder Blackface (dunkel)">
-          <span class="panel-label hidden sm:inline">Blonde</span>
+        <%= link_to "Einstellungen", settings_path, class: "panel-button shrink-0 self-center" %>
+        <button type="button" class="flex shrink-0 items-center gap-2 self-center" data-action="theme#toggle"
+                aria-label="Zwischen hell und dunkel wechseln">
+          <span class="panel-label hidden sm:inline">Hell</span>
           <span class="toggle" aria-hidden="true"></span>
-          <span class="panel-label hidden sm:inline">Black</span>
+          <span class="panel-label hidden sm:inline">Dunkel</span>
         </button>
       </div>
     </nav>

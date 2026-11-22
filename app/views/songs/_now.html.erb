@@ -12,8 +12,8 @@
       <span class="text-3xl opacity-80 sm:text-5xl">dann <span class="font-display opacity-100"><%= now.next_chord %></span></span>
     </div>
     <style>
-      #<%= now.sheet_id %> { background: var(--accent); color: var(--accent-ink); border-radius: 0.35rem; padding: 0 0.35rem; }
-      #form-<%= now.form_position %> .lamp { background: var(--lamp-lit-bg); box-shadow: var(--lamp-lit-shadow); }
+      #<%= now.sheet_id %> { background: var(--accent); color: var(--accent-ink); padding: 0 0.35rem; }
+      #form-<%= now.form_position %> { background: var(--accent); color: var(--accent-ink); }
     </style>
   <% else %>
     <p class="text-xl opacity-80">Jetzt</p>

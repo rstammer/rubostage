@@ -12,31 +12,41 @@
       <button type="button" role="tab" class="sidebar-tab" data-sidebar-tab-target="tab" data-tab="text" data-action="sidebar-tab#show" aria-selected="<%= sidebar_tab == "text" %>">Text</button>
     </div>
 
-    <div id="sidebar_songs" class="sidebar-panel" role="tabpanel" data-sidebar-tab-target="panel" data-tab="songs" <%= "hidden" unless sidebar_tab == "songs" %>>
-      <ul class="space-y-1">
+    <%# Neither panel scrolls: each deals its items out over pages. %>
+    <div id="sidebar_songs" class="sidebar-panel" role="tabpanel" data-controller="pages" data-sidebar-tab-target="panel" data-tab="songs" <%= "hidden" unless sidebar_tab == "songs" %>>
+      <ul class="pages-list" data-pages-target="list">
         <% Song.newest_first.each do |song| %>
-          <li>
+          <li data-pages-target="item">
             <%= link_to song, aria: ({current: "page"} if song == sidebar_song && @song == song),
                   class: "sidebar-song #{"is-current" if song == sidebar_song}" do %>
-              <span class="block truncate font-display text-xl"><%= song.display_title %></span>
-              <span class="block truncate text-sm text-muted">
-                <%= [song.artist.presence || ("eigener Song" if song.manual?),
-                     (song.key.presence if song.ready?), ("#{song.bpm} bpm" if song.ready?)].compact.join(" · ") %>
+              <span class="min-w-0 truncate">
+                <span class="font-display text-xl"><%= song.display_title %></span>
+                <span class="text-sm text-muted"><%= song.artist.presence || ("eigener Song" if song.manual?) %></span>
               </span>
+              <% if song.ready? %>
+                <%# Keys keep their case: Gm is not GM. %>
+                <span class="shrink-0 text-sm text-muted"><%= song.key %> <%= song.bpm %></span>
+              <% end %>
             <% end %>
           </li>
         <% end %>
       </ul>
-      <%= link_to "+ Neuer Song", new_song_path, class: "ring-button button-go mt-4 w-full" %>
+      <%= render "layouts/pager", what: "Songs" %>
+      <%= link_to "+ Neuer Song", new_song_path, class: "ring-button button-go mt-3 w-full" %>
     </div>
 
-    <div id="lyrics" class="sidebar-panel" role="tabpanel" data-sidebar-tab-target="panel" data-tab="text" <%= "hidden" unless sidebar_tab == "text" %>>
+    <div id="lyrics" class="sidebar-panel" role="tabpanel" data-controller="pages" data-sidebar-tab-target="panel" data-tab="text" <%= "hidden" unless sidebar_tab == "text" %>>
       <% if sidebar_song %>
-        <h2 class="text-2xl"><%= sidebar_song.display_title %></h2>
+        <h2 class="mb-3 text-2xl"><%= sidebar_song.display_title %></h2>
         <% if sidebar_song.lyrics.present? %>
-          <div class="mt-3 text-lg leading-relaxed whitespace-pre-line"><%= sidebar_song.lyrics %></div>
+          <div class="pages-list text-lg leading-relaxed" data-pages-target="list">
+            <% sidebar_song.lyrics.strip.split(/\R{2,}/).each do |verse| %>
+              <p class="pb-5 whitespace-pre-line" data-pages-target="item"><%= verse %></p>
+            <% end %>
+          </div>
+          <%= render "layouts/pager", what: "Songtext" %>
         <% else %>
-          <p class="mt-2 text-muted">
+          <p class="text-muted">
             Noch kein Songtext. Im <%= link_to "Editor", edit_song_path(sidebar_song), class: "underline" %> hineinkopieren.
           </p>
         <% end %>

@@ -52,8 +52,9 @@
     <template data-form-order-target="template"><%= render "songs/form_key", name: "" %></template>
     <div class="mt-4 flex flex-wrap items-center gap-2" data-form-order-target="palette">
       <span class="eyebrow mr-1">Hinzufügen:</span>
-      <% @editor.rows.reject(&:blank?).map(&:name).uniq.each do |part| %>
-        <button type="button" class="ring-button !px-3 !py-1 !text-base" data-action="form-order#add" data-name="<%= part %>">+ <%= part %></button>
+      <% parts = @editor.rows.reject(&:blank?).map(&:name).uniq %>
+      <% parts.each do |part| %>
+        <button type="button" class="ring-button !px-3 !py-1 !text-base <%= brick_class(parts, part) %>" data-action="form-order#add" data-name="<%= part %>">+ <%= part %></button>
       <% end %>
     </div>
     <p class="mt-2 text-muted">Ziehen zum Umsortieren, × entfernt. Neue Abschnitte unten anlegen, dann tauchen sie hier auf.</p>

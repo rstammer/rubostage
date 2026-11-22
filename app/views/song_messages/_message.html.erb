@@ -1,6 +1,6 @@
 <div id="<%= dom_id(message) %>" class="<%= message.user? ? "ml-8" : "mr-4" %>">
   <p class="eyebrow <%= "text-right" if message.user? %>"><%= message.user? ? "Du" : "Claude" %></p>
-  <div class="mt-1 rounded px-3 py-2 text-lg leading-relaxed <%= "field" if message.user? %>">
+  <div class="mt-1 px-3 py-2 text-lg leading-relaxed <%= "field" if message.user? %>">
     <% if message.user? %>
       <%= simple_format(message.body, {}, wrapper_tag: "div") %>
     <% else %>

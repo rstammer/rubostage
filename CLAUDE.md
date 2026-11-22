@@ -65,12 +65,11 @@ von der KI (Wunsch, `origin: "wish"`) oder aus dem leeren Editor
    eines Songs nimmt seine markierten Dateien mit.
 
 Oben sitzt die **Kontrollleiste** (`ControlPanel`, `controls/_panel`): Lämpchen
-wie an einem Amp für Sonic Pi (aus / blinkt beim Hochfahren / an, mit
-Start-Knopf), Song (letzte Takt-Meldung jünger als 3 s) und KI (Job läuft).
+für Sonic Pi (aus / blinkt beim Hochfahren / an, mit Start-Knopf), Song (letzte Takt-Meldung jünger als 3 s) und KI (Job läuft).
 Ein Turbo-Frame, der sich per `poll`-Controller alle 2 s neu holt.
 
 Darunter, sobald ein Song gestartet wurde, die **Transportleiste** als eigener
-Streifen (`.transport-bar`, Pedalboard-schwarz, Frame `transport`): Spielen,
+Streifen (`.transport-bar`, Frame `transport`): Spielen,
 Stopp, Nochmal, Weiter, Schluss, Endlos für `NowPlaying.started_song_id` —
 bleibt nach Stopp stehen, auf jeder Seite. Knöpfe antworten im Frame; Spielen/
 Stopp leiten bei `Turbo-Frame: transport` auf `transport_path` um, denn Frame-
@@ -122,20 +121,27 @@ halten. **Offline-fähig bleiben:** alles schon Erzeugte spielt ohne Netz.
 
 ## Design
 
-**Die Seite ist ein alter Röhren-Amp** (Robin: „soll an Oldschool-Amp erinnern",
-nicht nach Literatur aussehen). Hell = **Blonde** (Creme-Tolex, ochsenblutrote
-Bespannung, gebürstete Goldplatte), dunkel = **Blackface** (schwarzes Tolex,
-silberne Bespannung, schwarze Platte); der Hell/Dunkel-Schalter ist ein
-Kippschalter „Blonde / Black". Kontrollleiste = Frontplatte mit Typenschild
-und roten Pilotlampen; „Jetzt"-Anzeige und Wunschfeld = Bespannung mit Keder
-(`.grille`); Transport = Fußschalter (`.footswitch`, SVG-Symbole aus
-`footswitch_cap`); sonst Chrom-Taster (`ring-button`, rot: `button-go`).
+**Flach und eckig** (seit 2026-11-22, vorher ein Oldschool-Amp mit Tolex,
+Chrom und Pilotlampen, der zu rundlich und zu 3D war): keine Rundungen, keine
+Verläufe, keine Schatten; 2-px-Linien und volle Farbflächen. Vorbild White
+Stripes, ein Schuss Lego. Muss funktional bleiben und darf nicht trashig wirken.
 
-- **Schrift: DIN Condensed** (Titel, Akkorde) + **DIN Alternate** (Text) —
-  Systemschriften, weil offline. Robin hat Futura, Gill Sans und Rockwell
-  ausprobiert und A gewählt. Keine Webfonts.
-- **Tonarten und Akkorde nie in Versalien** (`silk`, `uppercase`): aus „Gm"
-  wird sonst „GM", Moll wird Dur.
+- **Weiß, Schwarz, ein Rot.** Rot heißt immer „jetzt“ oder „los“: Akkordanzeige,
+  Wunschfeld (`.grille`), Spielen, der laufende Akkord und Teil.
+- **Steine:** Jeder Songteil hat eine feste Farbe (`brick_class`, `.brick-1…4`,
+  `.brick-0` = Tinte), im Ablauf, über seinem Akkordblock (`.part-tag`) und im
+  Editor (`form_order#paint`). Gelb (`--latched`) = eingerastet (Endlos).
+- **Leiste oben:** weiß mit Linie, „rubostage“ als roter Block in der Ecke.
+  Lämpchen (`.lamp`) sind gefüllte Quadrate, grau = aus, rot = an, damit sie
+  nicht wie Checkboxen aussehen.
+- **Der linke Bereich scrollt nicht, er blättert** (`pages`-Controller,
+  `layouts/_pager`): Songs und Songtext werden auf Seiten verteilt, die in die
+  Höhe passen; der Text bricht nur an Leerzeilen.
+- Die Klassen heißen noch nach dem Amp (`grille`, `footswitch`, `lamp`, `silk`).
+- **Schrift: DIN Condensed** (Titel, Akkorde) + **DIN Alternate** (Text),
+  Systemschriften, weil offline. Keine Webfonts.
+- **Tonarten und Akkorde nie in Versalien**: aus „Gm" wird sonst „GM", Moll
+  wird Dur. Kleine Beschriftungen stehen deshalb ohne `uppercase`.
 
 ## Starten
 
