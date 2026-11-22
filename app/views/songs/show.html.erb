@@ -20,6 +20,7 @@
 
 <% else %>
   <% sheet = @song.lead_sheet %>
+  <% content_for :keys, render("songs/keys") %>
   <div data-controller="hotkeys" class="min-w-0">
   <div class="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
     <div class="min-w-0">
@@ -193,10 +194,7 @@
 
   <div class="mt-14 flex flex-wrap items-center justify-between gap-6 border-t-2 border-ink/20 pt-6">
     <div class="max-w-2xl text-muted">
-      <p>
-        Tasten: P spielen, S stopp, R nochmal, N oder → weiter, E Schluss, L endlos, 1–9 springen.
-        Nur Form und Akkorde – Text und Melodie kommen von dir.
-      </p>
+      <p>Nur Form und Akkorde – Text und Melodie kommen von dir.</p>
       <% export = SongExport.new(@song) %>
       <p class="mt-2">
         <% if export.exported? %>

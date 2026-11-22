@@ -44,6 +44,7 @@
       </div>
     </nav>
     <%= render "controls/transport", panel: ControlPanel.new %>
+    <%= yield :keys %>
     </header>
 
     <%# Below the bars, always three areas: songs and text on the left, the

@@ -162,6 +162,31 @@
     }
   }
 
+  /* The keys that steer the song, as a third strip: quiet, small, each key
+     drawn as a key. Its sideways scroll shows no bar either. */
+  .keys-bar {
+    background: var(--paper);
+    color: var(--muted);
+    border-bottom: 2px solid var(--ink);
+    font-size: 0.85rem;
+    & * {
+      scrollbar-width: none;
+    }
+  }
+
+  .keycap {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.5rem;
+    height: 1.5rem;
+    padding: 0.1rem 0.35rem 0;
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    line-height: 1;
+    color: var(--ink);
+    border: 2px solid var(--ink);
+  }
+
   .panel-label {
     font-family: var(--font-sans);
     font-weight: 700;

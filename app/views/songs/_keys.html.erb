@@ -1,0 +1,10 @@
+<%# The keys that steer the song, as a strip under the bars: there while a
+    song's page is open, which is where they work. Not on a phone, which has
+    no keys. %>
+<div id="keys" class="keys-bar hidden sm:block">
+  <ul class="flex items-center gap-x-6 overflow-x-auto px-4 py-1.5 whitespace-nowrap sm:px-6">
+    <% {"P" => "Spielen", "S" => "Stopp", "R" => "Nochmal", "N" => "Weiter", "E" => "Schluss", "L" => "Endlos", "1–9" => "Springen"}.each do |key, action| %>
+      <li class="flex shrink-0 items-center gap-2"><kbd class="keycap"><%= key %></kbd><%= action %></li>
+    <% end %>
+  </ul>
+</div>
