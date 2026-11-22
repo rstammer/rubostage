@@ -5,10 +5,25 @@ import { Controller } from "@hotwired/stimulus"
 // browser only plays sound after a click, hence a switch and no autoplay.
 // The element is kept across page visits, and so is the connection: nothing
 // is torn down on disconnect. If the stream breaks while the switch is on,
-// for instance as Sonic Pi restarts, it is fetched again.
+// for instance as Sonic Pi restarts, it is fetched again. Starting a song
+// switches it on as well.
 export default class extends Controller {
   static targets = ["button", "lamp", "audio"]
   static values = { url: String }
+
+  // Starting a song switches the sound on with it: whoever presses play
+  // wants to hear it, and the press is the click the browser asks for.
+  connect() {
+    this.played = (event) => {
+      const request = event.detail.formSubmission.fetchRequest
+      if (request.method.toLowerCase() === "post" && request.url.pathname.endsWith("/playback") && !this.wanted) this.toggle()
+    }
+    document.addEventListener("turbo:submit-start", this.played)
+  }
+
+  disconnect() {
+    document.removeEventListener("turbo:submit-start", this.played)
+  }
 
   toggle() {
     this.wanted = !this.wanted
