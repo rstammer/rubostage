@@ -182,6 +182,36 @@ steckt in `lib/sonic_pi.rb` + `lib/osc.rb` (kopiert aus `mcblinded/bin/play`).
   Sonic Pi → Einstellungen → Audio → Gerät fest wählen.
   Diagnose in `~/.sonic-pi/log/supersonic.log`.
 
+## Auf einem Server (Container)
+
+Auf einem Server gibt es keine Sonic-Pi-App. `Dockerfile` packt App und Sonic
+Pi in **einen** Container (gemeinsames Loopback: OSC hin, Takt-Meldungen
+zurück), `bin/docker-entrypoint` startet vor dem Server den Wächter.
+
+- **`bin/sonic-pi-headless`** (`lib/sonic_pi_headless.rb`, nur stdlib) ersetzt
+  Sonic Pis eigenen Daemon: startet `jackd` (Dummy-Treiber) → SuperSonic
+  (`--audio-driver JACK`) → Spider auf festen Ports, mit `STREAM_HOSTS` dazu
+  mediamtx und GStreamer (JACK → Opus → RTSP → WebRTC/WHEP). Stirbt eines,
+  startet die ganze Kette neu. Zustand in `SONIC_PI_STATUS` (JSON).
+- **Mit `SONIC_PI_STATUS` gesetzt** liest `SonicPi.running` die Zustandsdatei
+  statt der Prozessliste (Token aus `SONIC_PI_TOKEN`), `SonicPiApp.state`
+  zeigt booting/restarting als „startet“, `launch` tut nichts.
+- **Ton im Browser:** Knopf „Ton“ in der Kontrollleiste (`stream`-Controller,
+  WHEP), nur wenn `config.x.stream` gesetzt ist (`STREAM_URL` oder
+  `STREAM_HOSTS`). `#stream` ist `data-turbo-permanent`, die Verbindung
+  überlebt Seitenwechsel; bricht sie ab, holt er sie neu.
+- **Production ist ein Prozess**, wie Development: Jobs `:async`, Cable
+  `async`, eine SQLite-Datei. Die Solid-Gems sind deshalb raus.
+  `DISABLE_SSL=1` für einen Versuch über HTTP.
+- Fallen: `docker run --shm-size=1g` (JACK und Engine reden über Shared
+  Memory); `LD_LIBRARY_PATH` des AppImages nur für Sonic Pis eigene Prozesse;
+  `/dev/shm/jack*` und `SuperSonic_*` vor jedem Start löschen; Browser
+  verwerfen ICE-Kandidaten auf `127.0.0.1`, `STREAM_HOSTS` muss eine Adresse
+  sein, die der Browser wirklich erreicht; Server nur über `bin/rails server`
+  starten (sonst kein `StepListener`).
+- **Noch offen:** KI im Container (`claude -p` fehlt dort), Login,
+  Latenzausgleich zwischen Lead-Sheet und Stream.
+
 ## Fallen in der App
 
 - `data-turbo-permanent` **nie** auf `#now_playing` selbst (Turbo ignoriert dann

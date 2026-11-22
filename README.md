@@ -184,7 +184,7 @@ Ollama.
 
 ## Requirements
 
-- macOS (Sonic Pi is started with `open -a`, fonts are macOS system fonts)
+- macOS (Sonic Pi is started with `open -a`, fonts are macOS system fonts), or Docker (see [On a server, in a container](#on-a-server-in-a-container))
 - Ruby 4.0.10 and SQLite
 - [Sonic Pi 5](https://sonic-pi.net): `brew install --cask sonic-pi`
 - [Claude Code](https://claude.com/claude-code), logged in, for `claude -p`, or any other LLM (see [Bring your own LLM](#bring-your-own-llm))
@@ -203,6 +203,27 @@ is not running yet.
 
 > `tail -f /dev/null` keeps stdin open. Without it `tailwindcss:watch` exits and
 > foreman takes the whole server down with it.
+
+## On a server, in a container
+
+rubostage also runs where there is no Sonic Pi app and no loudspeaker. The
+`Dockerfile` puts the app and Sonic Pi into one container:
+`bin/sonic-pi-headless` keeps Sonic Pi running without its GUI, on a sound
+card in software, and streams what it plays to the browser over WebRTC. A
+*Ton* switch in the top bar turns the sound on.
+
+```bash
+docker build -t rubostage .
+docker run --rm --shm-size=1g -p 3000:3000 -p 8889:8889 -p 8189:8189 \
+  -e SECRET_KEY_BASE=$(openssl rand -hex 64) -e DISABLE_SSL=1 \
+  -e STREAM_HOSTS=192.168.0.10 \
+  -v rubostage_storage:/rails/storage rubostage
+```
+
+`STREAM_HOSTS` is an address your browser reaches the machine at; `127.0.0.1`
+will not do, browsers drop it. The AI is not in the container yet: `claude -p`
+needs a login, so wishes and arrangements only work once another LLM client
+is wired in (see [Bring your own LLM](#bring-your-own-llm)).
 
 ## Keyboard
 

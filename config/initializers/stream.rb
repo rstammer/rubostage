@@ -1,0 +1,8 @@
+# Where the browser gets the sound from, on a server where Sonic Pi has no
+# loudspeaker: the stream's WHEP address. STREAM_URL names it outright; with
+# only STREAM_HOSTS set, the stream sits on the app's own host, on mediamtx's
+# port. Without either, Sonic Pi sounds on the machine itself and the page
+# offers no sound. Always set, because an unset config.x answers with an
+# empty options object instead of nil.
+Rails.application.config.x.stream =
+  ENV["STREAM_URL"].presence || (:same_host if ENV["STREAM_HOSTS"].present?)

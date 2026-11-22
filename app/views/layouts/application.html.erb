@@ -23,6 +23,17 @@
         <div class="min-w-0 flex-1 self-center py-2">
           <%= render "controls/panel", panel: ControlPanel.new %>
         </div>
+        <% if stream_url %>
+          <%# Sonic Pi plays on a server: this switch brings its sound into
+              the browser. Kept across page visits, so the music goes on. %>
+          <div id="stream" class="shrink-0 self-center" data-turbo-permanent data-controller="stream" data-stream-url-value="<%= stream_url %>">
+            <button type="button" class="panel-button flex items-center gap-2" aria-pressed="false" title="Ton im Browser an- oder ausschalten"
+                    data-stream-target="button" data-action="stream#toggle">
+              <span class="lamp size-2.5" data-stream-target="lamp" aria-hidden="true"></span>Ton
+            </button>
+            <audio data-stream-target="audio" autoplay></audio>
+          </div>
+        <% end %>
         <%= link_to "Einstellungen", settings_path, class: "panel-button shrink-0 self-center" %>
         <button type="button" class="flex shrink-0 items-center gap-2 self-center" data-action="theme#toggle"
                 aria-label="Zwischen hell und dunkel wechseln">
