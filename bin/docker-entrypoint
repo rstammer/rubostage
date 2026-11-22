@@ -1,0 +1,13 @@
+#!/bin/bash -e
+
+# In the container the app does not run alone: Sonic Pi runs beside it, kept
+# by bin/sonic-pi-headless. Both need the token the app signs its OSC
+# messages with; it never leaves loopback, so a fresh one per boot will do.
+
+if [ "$1" == "./bin/rails" ] && [ "$2" == "server" ]; then
+  export SONIC_PI_TOKEN="${SONIC_PI_TOKEN:-$(od -An -N3 -tu4 /dev/urandom | tr -d ' ')}"
+  ./bin/sonic-pi-headless &
+  ./bin/rails db:prepare
+fi
+
+exec "${@}"

@@ -1,0 +1,22 @@
+# What the image has no use for, or must not carry.
+/.git/
+/.gitignore
+/.bundle
+/.env*
+/config/master.key
+/config/credentials/*.key
+/config/deploy*.yml
+/.kamal/
+/log/*
+/tmp/*
+/storage/*
+/exports/
+/node_modules/
+/app/assets/builds/*
+!/app/assets/builds/.keep
+/public/assets
+/docs/
+/spec/
+/examples/*/out/
+/.dockerignore
+/Dockerfile*

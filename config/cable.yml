@@ -8,12 +8,7 @@ development:
 test:
   adapter: test
 
+# One server process holds what plays and the open pages' streams, so the
+# in-process adapter is the one that fits, in production too.
 production:
-  adapter: solid_cable
-  connects_to:
-    database:
-      writing: cable
-  polling_interval: 0.1.seconds
-  message_retention: 1.day
-  writer_batch_size: 4
-  writer_batch_delay: 0.001.seconds
+  adapter: async
