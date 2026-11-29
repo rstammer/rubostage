@@ -76,4 +76,43 @@ RSpec.describe NowPlaying do
     song.update!(sheet: song.sheet.merge("sections" => [{"name" => "Verse", "bars" => [["B"], [], ["C#m"]]}, {"name" => "Bridge", "bars" => [["E"]]}]))
     expect(described_class.new(song, 1).chord).to eq("C#m")
   end
+
+  describe "the line of the lyrics" do
+    let(:lyrics) { "B         C#m\nfar away, this ship\n\nG#m      E\nhold you in my arms" }
+
+    before { song.update!(lyrics: lyrics) }
+
+    it "is the one whose chord sounds, with the chords named as on the sheet" do
+      lyric = described_class.new(song, 1).lyric
+      expect(lyric.line.text).to eq("far away, this ship")
+      expect(lyric.pieces.map { |piece| [piece.chord, piece.text, piece.sounding] }).to eq(
+        [["B", "far away, ", false], ["C#m", "this ship", true]]
+      )
+    end
+
+    it "takes the stanza of the form position, and knows the line after" do
+      expect(described_class.new(song, 1).lyric.following.text).to eq("hold you in my arms")
+      expect(described_class.new(song, 2).lyric.line.text).to eq("hold you in my arms")
+      expect(described_class.new(song, 3).lyric.following).to be_nil
+    end
+
+    it "is nothing when the lyrics have no stanza for the part, or there are none" do
+      song.update!(lyrics: "far away")
+      expect(described_class.new(song, 2).lyric).to be_nil
+      song.update!(lyrics: nil)
+      expect(described_class.new(song, 0).lyric).to be_nil
+    end
+
+    it "stands in the panel with its chords over the words, the sounding one marked, and the next line" do
+      html = ApplicationController.render(partial: "songs/now", locals: {now: described_class.new(song, 1)})
+      expect(html).to include("far away, ", "this ship", "lyric-chord-now", "hold you ", "in my arms")
+      expect(html.scan("lyric-chord-now").size).to eq(1)
+    end
+
+    it "leaves the panel as it was for a song without lyrics" do
+      song.update!(lyrics: nil)
+      html = ApplicationController.render(partial: "songs/now", locals: {now: described_class.new(song, 1)})
+      expect(html).not_to include("lyric-line")
+    end
+  end
 end

@@ -83,9 +83,14 @@
 
   <section class="<%= card %>">
     <%= label_tag "song_lyrics", "Songtext", class: label %>
-    <%= text_area_tag "song[lyrics]", @editor.lyrics, id: "song_lyrics", rows: 10, class: "#{field} leading-relaxed",
-          placeholder: "Text hier hineinkopieren – Zeilen und Leerzeilen bleiben, wie sie sind." %>
-    <p class="mt-1 text-muted">Steht auf der Songseite links. Bleibt in der App: nicht im Song-Ordner, nicht bei der KI.</p>
+    <%= text_area_tag "song[lyrics]", @editor.lyrics, id: "song_lyrics", rows: 14, wrap: "off", spellcheck: false,
+          class: "#{field} overflow-x-auto font-mono text-base leading-snug whitespace-pre",
+          placeholder: "   G          C\nWe wish you a merry Christmas," %>
+    <p class="mt-1 text-muted">
+      Steht auf der Songseite links. Eine Zeile nur aus Akkorden gehört zur Textzeile darunter, jeder Akkord über seiner Silbe:
+      Beim Spielen steht dann die Zeile, die gerade dran ist, mit ihren Akkorden unter „Jetzt“. Dafür ein Absatz je Teil,
+      in der Reihenfolge des Ablaufs. Bleibt in der App: nicht im Song-Ordner, nicht bei der KI.
+    </p>
   </section>
 
   <% @editor.rows.each_with_index do |row, i| %>

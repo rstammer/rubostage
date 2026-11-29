@@ -325,6 +325,38 @@
   }
 
   /* On the red block the go button is the black one. */
+  /* The line of lyrics under the chord: pieces of words, each with its chord
+     over it. The chord that sounds is the field turned inside out. */
+  .lyric-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    row-gap: 0.3em;
+  }
+  .lyric-line-next {
+    opacity: 0.7;
+  }
+  .lyric-piece {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .lyric-chord {
+    min-height: 1.15em;
+    margin: 0 0.35em 0.1em -0.2em;
+    padding: 0 0.2em;
+    font-family: var(--font-display);
+    font-size: 0.85em;
+    line-height: 1.15;
+  }
+  .lyric-chord-now {
+    color: var(--accent);
+    background: var(--accent-ink);
+  }
+  .lyric-text {
+    line-height: 1.15;
+    white-space: pre;
+  }
   .grille .footswitch-cap {
     color: #fff;
     background: #000;

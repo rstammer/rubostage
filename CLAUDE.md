@@ -33,7 +33,14 @@ von der KI (Wunsch, `origin: "wish"`) oder aus dem leeren Editor
 5. Songs sind editierbar (`SongEditor`), Riffs als ASCII-Tab (`Tab`, `RiffTrack`).
    **Songtext** (`songs.lyrics`) wird im Editor hineinkopiert und links auf der
    Songseite gezeigt; bleibt bewusst in der App (nicht im Song-Ordner, nicht
-   bei der KI). Riffs:
+   bei der KI). **Akkorde über dem Text** (`LyricSheet`): eine Zeile nur aus
+   Akkorden gehört zur Textzeile darunter, Spalte = Silbe. Beim Spielen steht
+   die laufende Zeile mit ihren Akkorden in „Jetzt“ (`NowPlaying#lyric`), der
+   klingende Akkord invertiert, darunter die nächste Zeile. Zuordnung: Absatz
+   n ↔ Position n im Ablauf; in der Zeile zählt die Anzahl der Akkorde (so
+   viele, wie der Teil spielt → Akkordnamen kommen vom Sheet). Geht das nicht
+   auf, teilen sich die Zeilen die Zeit des Teils gleichmäßig. Links steht
+   der Text ohne Akkordzeilen. Riffs:
    pro Teil per Häkchen Gitarre (6 Saiten) und/oder Bass (4 Saiten, = tiefste
    vier Gitarrensaiten −12, folgt der Stimmung). Ein Bass-Riff lässt die
    Basslinie in seinem Teil pausieren (`unless bass_riffs[form[pos]]`).

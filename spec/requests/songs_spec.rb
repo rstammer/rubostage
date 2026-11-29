@@ -73,6 +73,14 @@ RSpec.describe "Songs", type: :request do
       expect(response.body).to include('id="lyrics"', "Far away\nThis ship is taking me", "whitespace-pre-line")
     end
 
+    it "shows the lyrics on the left without the chords written over them" do
+      song = create(:song, :ready, lyrics: "B         C#m\nfar away, this ship")
+      get song_path(song)
+      panel = response.body[/id="lyrics".*?<\/aside>/m]
+      expect(panel).to include("far away, this ship")
+      expect(panel).not_to include("C#m")
+    end
+
     it "points to the editor while there are no lyrics" do
       song = create(:song, :ready)
       get song_path(song)

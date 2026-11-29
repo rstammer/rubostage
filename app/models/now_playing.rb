@@ -47,6 +47,20 @@ class NowPlaying
     following ? following.chord : "Schluss"
   end
 
+  # The line of the lyrics for this chord: the stanzas follow the form, one
+  # per part. Nothing when the lyrics have no stanza for the part.
+  def lyric
+    return unless current
+
+    stanzas = song.lyric_sheet.stanzas
+    stanza = stanzas[current.form_position] or return
+    sheet = song.lead_sheet
+    steps = sheet.played_sections[current.form_position].steps(sheet.beats)
+    at, chord = stanza.at(current.position, steps.map(&:last))
+    line = stanza.lines[at]
+    NowPlaying::Lyric.new(line, pieces_of(line, steps, chord), stanza.lines[at + 1] || stanzas[current.form_position + 1]&.lines&.first)
+  end
+
   def section_start?
     finished? || current&.position&.zero?
   end
@@ -57,6 +71,15 @@ class NowPlaying
   end
 
   private
+
+  # When the line's chords are the section's, they are named as the sheet
+  # has them, so an edited chord shows without touching the lyrics.
+  def pieces_of(line, steps, chord)
+    return line.segments unless chord
+
+    first = current.position - chord
+    line.segments(names: steps[first, line.chords.size].map { |name, _beats| name.to_s }, sounding: chord)
+  end
 
   def current
     steps[index] if playing? && !finished?

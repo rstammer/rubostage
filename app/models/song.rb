@@ -64,6 +64,10 @@ class Song < ApplicationRecord
     Arrangement.from_h(arrangement, lead_sheet) if arrangement.present?
   end
 
+  def lyric_sheet
+    LyricSheet.parse(lyrics)
+  end
+
   def riffs
     RiffTrack.from_h(riff_track, lead_sheet&.bar_steps || Tab::STEPS_PER_BAR) if riff_track.present?
   end

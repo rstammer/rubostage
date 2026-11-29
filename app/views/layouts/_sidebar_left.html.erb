@@ -40,7 +40,7 @@
         <h2 class="mb-3 text-2xl"><%= sidebar_song.display_title %></h2>
         <% if sidebar_song.lyrics.present? %>
           <div class="pages-list text-lg leading-relaxed" data-pages-target="list">
-            <% sidebar_song.lyrics.strip.split(/\R{2,}/).each do |verse| %>
+            <% sidebar_song.lyric_sheet.text_stanzas.each do |verse| %>
               <p class="pb-5 whitespace-pre-line" data-pages-target="item"><%= verse %></p>
             <% end %>
           </div>
