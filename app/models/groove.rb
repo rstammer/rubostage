@@ -99,8 +99,8 @@ class Groove
       set :stage_again, 0
       set :stage_seen, (get[:stage_cmd] || [0])[0]
 
-      # Four clicks lead in.
-      4.times do
+      # #{count_in_word} clicks lead in.
+      #{@sheet.count_in}.times do
         sample :drum_cymbal_closed, amp: 0.8
         sleep 1
       end
@@ -126,6 +126,21 @@ class Groove
     end
   end
 
+  def count_in_word = {3 => "Three", 4 => "Four"}.fetch(@sheet.count_in)
+
+  # A four-bar phrase, counted in beats.
+  def phrase_beats = @sheet.bar_steps
+
+  # Kick and snare take turns; in three-four the kick has the one and the
+  # snare, softer, the two and the three.
+  def plain_kick_and_snare
+    if @sheet.beats == 3
+      "sample :drum_bass_hard, amp: 0.7 if count % 3 == 0\n    sample :drum_snare_hard, amp: 0.4 if count % 3 > 0"
+    else
+      "sample :drum_bass_hard, amp: 0.7 if count.even?\n    sample :drum_snare_hard, amp: 0.6 if count.odd?"
+    end
+  end
+
   def guitar_riffs? = @riffs&.tabs&.any?
 
   def bass_riffs? = @riffs&.bass_tabs&.any?
@@ -145,8 +160,7 @@ class Groove
           stop
         end
         sections[form[pos]].sum { |step| step[2] }.times do |count|
-          sample :drum_bass_hard, amp: 0.7 if count.even?
-          sample :drum_snare_hard, amp: 0.6 if count.odd?
+          #{plain_kick_and_snare}
           sample :drum_cymbal_closed, amp: 0.25
           sleep 0.5
           sample :drum_cymbal_closed, amp: 0.12
@@ -212,7 +226,7 @@ class Groove
     sounds = @arrangement.sounds
     <<~RUBY
       # Offbeat eighths (step 2 of every beat) come late by the section's swing.
-      # Crash and fill mark sixteen-beat phrases: a short section that comes
+      # Crash and fill mark four-bar phrases: a short section that comes
       # round again in a row runs on through them instead of starting over.
       live_loop :drums do
         cued = sync(:section)
@@ -226,10 +240,10 @@ class Groove
         level = levels[part[:energy]]
         slots = beats_at[form[pos]].length * 4
         into = (cued[1] || 0) * slots / 4
-        phrase_end = slots >= 64 || (into + slots / 4) % 16 == 0
-        sample :drum_cymbal_hard, amp: 0.5 * level if part[:energy] > 1 && into % 16 == 0
+        phrase_end = slots >= #{phrase_beats * 4} || (into + slots / 4) % #{phrase_beats} == 0
+        sample :drum_cymbal_hard, amp: 0.5 * level if part[:energy] > 1 && into % #{phrase_beats} == 0
         slots.times do |slot|
-          step = slot % 16
+          step = slot % #{@sheet.bar_steps}
           late = (step % 4 == 2) ? part[:swing] * 0.5 : 0
           time_warp late do
             if part[:fill] && phrase_end && slot >= slots - 8
@@ -273,7 +287,7 @@ class Groove
         at = beats_at[form[pos]]
         with_fx :lpf, cutoff: [0, 75, 90, 100][part[:energy]] do
           (at.length * 4).times do |slot|
-            step = slot % 16
+            step = slot % #{@sheet.bar_steps}
             hit = part[:bass].find { |s, _interval| s == step }
             if hit
               late = (step % 4 == 2) ? part[:swing] * 0.5 : 0
@@ -304,7 +318,7 @@ class Groove
         with_fx :distortion, distort: 0.85, mix: (dirty ? 1 : 0) do
           with_fx :lpf, cutoff: ((part[:guitar] == :palm) ? 72 : 100) do
             (at.length * 4).times do |slot|
-              step = slot % 16
+              step = slot % #{@sheet.bar_steps}
               if part[:comp].include?(step) && part[:guitar] != :none
                 root = chords[at[slot / 4]][0]
                 voicing = chords[at[slot / 4]][1]

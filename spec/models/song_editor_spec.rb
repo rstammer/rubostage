@@ -236,4 +236,26 @@ RSpec.describe SongEditor do
       expect(song.reload.code).to include("use_bpm 118")
     end
   end
+
+  describe "three-four time" do
+    it "stores the bar" do
+      expect(described_class.new(song, params(beats: "3")).save).to be(true)
+      expect(song.reload.lead_sheet.beats).to eq(3)
+    end
+
+    it "starts the band's patterns over when the bar changes its length" do
+      song.update!(arrangement: {"sounds" => {"bass" => "tb303"}, "sections" => {"Verse" => {"groove" => "funk", "energy" => 3, "bass" => "1..51..51..51..5"}}})
+      editor = described_class.new(song, params(beats: "3"))
+      expect(editor.save).to be(true), editor.error.to_s
+      part = song.reload.full_arrangement.section("Verse")
+      expect([part.groove, part.energy, part.to_h["bass"].length]).to eq([:waltz, 3, 12])
+      expect(song.full_arrangement.sounds[:bass]).to eq(:tb303)
+    end
+
+    it "turns down a tab written in bars of sixteen" do
+      editor = described_class.new(song, params(beats: "3", sections: {"0" => {"name" => "Verse", "chords" => "B | E", "tab" => tab}}))
+      expect(editor.save).to be(false)
+      expect(editor.error).to include("needs 12")
+    end
+  end
 end

@@ -5,9 +5,13 @@ class SongSheet
   class Invalid < StandardError; end
 
   BPM_RANGE = (40..240)
-  # Beats in a bar of the chart. With two, the chords change every half bar
-  # while the band's patterns keep running in bars of four.
-  BEATS = [4, 2].freeze
+  # Beats in a bar of the chart. With three, the band plays in three too:
+  # its patterns are twelve sixteenths long. With two, the chords change
+  # every half bar while the band's patterns keep running in bars of four.
+  BEATS = [4, 3, 2].freeze
+
+  # Sixteenths in a bar of the band's patterns and of a tab.
+  def self.bar_steps(beats) = (beats == 3) ? 12 : 16
 
   attr_reader :title, :artist, :key, :bpm, :beats, :sections, :form
 
@@ -52,6 +56,11 @@ class SongSheet
   def played_sections
     form.map { |name| section(name) }
   end
+
+  def bar_steps = self.class.bar_steps(beats)
+
+  # The clicks before the song: a bar of them.
+  def count_in = (beats == 3) ? 3 : 4
 
   # What a playing song's conductor is built on: tempo, bar and the length
   # of every part in the form. Only a change that keeps it can be swapped in.

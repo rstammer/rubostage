@@ -44,9 +44,15 @@ von der KI (Wunsch, `origin: "wish"`) oder aus dem leeren Editor
    `storage/recordings/song-<id>.wav`, Download auf der Songseite.
    Ein leerer Takt (`[]` im Sheet, `%` auf dem Chart) hält den Akkord davor;
    alles, was Akkorde zählt, geht über `Section#steps(sheet.beats)`.
-   **Takt** pro Song (`sheet["beats"]`, 4 oder 2): bestimmt nur die Akkorddauer;
-   die Rhythmusmuster laufen weiter in 16er-Zyklen (`slot % 16`). Echtes 3/4
-   bräuchte 12er-Muster — bewusst noch nicht gebaut.
+   **Takt** pro Song (`sheet["beats"]`, 4, 3 oder 2). **3/4 ist ein echter
+   Dreiertakt:** ein Takt hat 12 Sechzehntel (`SongSheet#bar_steps`), also
+   12er-Muster im Arrangement, 12 Zeichen je Tab-Takt, eigene Grooves
+   (`DrumGroove::IN_THREE`, Standard `waltz`), drei Einzähler-Klicks. Zwei
+   Akkorde in einem 3/4-Takt teilen sich 2 + 1 Schläge. Wechselt ein Song die
+   Taktlänge, fängt die Band bei den Standardmustern neu an (Energie, Gitarre
+   und Klänge bleiben), alte Tabs müssen von Hand umgeschrieben werden.
+   2/4 bestimmt weiterhin nur die Akkorddauer; die Muster laufen in
+   16er-Zyklen weiter. 6/8 gibt es nicht — als 3/4 notieren.
 9. **Griffbilder** (`ChordShape`, `ChordDiagramsHelper#chord_diagram`): auf
    der Songseite eine Leiste „Griffe“ (jeder Akkord einmal, `Song#chord_shapes`),
    beim Spielen groß neben dem Akkord in „Jetzt“. Gängige offene Griffe aus

@@ -117,4 +117,18 @@ RSpec.describe Tab do
       expect(described_class.labels("standard", bass: true)).to eq(%w[G D A E])
     end
   end
+
+  describe "in three-four time" do
+    let(:waltz_riff) { "G|------------|\nD|------------|\nA|--------2---|\nE|3---3-------|\n" }
+
+    it "reads bars of twelve sixteenths" do
+      tab = described_class.parse(waltz_riff, bass: true, bar: 12)
+      expect(tab.steps).to eq(12)
+      expect(tab.notes.map(&:first)).to eq([0, 4, 8])
+    end
+
+    it "says so when a bar has sixteen" do
+      expect { described_class.parse(riff, bar: 12) }.to raise_error(Tab::Invalid, /16 steps, needs 12/)
+    end
+  end
 end

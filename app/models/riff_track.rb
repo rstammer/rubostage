@@ -7,14 +7,14 @@ class RiffTrack
 
   attr_reader :tuning, :tone, :tabs, :bass_tabs
 
-  def self.from_h(data)
+  def self.from_h(data, bar_steps = Tab::STEPS_PER_BAR)
     data = data.to_h
     tuning = data["tuning"].to_s
     tone = data["tone"].to_s
     new(
       tuning: Tab::TUNINGS.key?(tuning) ? tuning : Tab::TUNINGS.keys.first,
       tone: TONES.include?(tone) ? tone : TONES.first,
-      tabs: written(data["tabs"]), bass_tabs: written(data["bass_tabs"])
+      tabs: written(data["tabs"]), bass_tabs: written(data["bass_tabs"]), bar_steps: bar_steps
     )
   end
 
@@ -22,7 +22,9 @@ class RiffTrack
     tabs.to_h.reject { |_name, text| text.to_s.strip.empty? }
   end
 
-  def initialize(tuning:, tone:, tabs:, bass_tabs: {})
+  # bar_steps is how many sixteenths a bar of the song's tabs has.
+  def initialize(tuning:, tone:, tabs:, bass_tabs: {}, bar_steps: Tab::STEPS_PER_BAR)
+    @bar_steps = bar_steps
     @tuning = tuning
     @tone = tone
     @tabs = tabs
@@ -30,13 +32,13 @@ class RiffTrack
   end
 
   def tab(name)
-    Tab.parse(tabs[name], tuning: tuning)
+    Tab.parse(tabs[name], tuning: tuning, bar: @bar_steps)
   rescue Tab::Invalid => e
     raise Tab::Invalid, "#{name}: #{e.message}"
   end
 
   def bass_tab(name)
-    Tab.parse(bass_tabs[name], tuning: tuning, bass: true)
+    Tab.parse(bass_tabs[name], tuning: tuning, bass: true, bar: @bar_steps)
   rescue Tab::Invalid => e
     raise Tab::Invalid, "#{name} (Bass): #{e.message}"
   end

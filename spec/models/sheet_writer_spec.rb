@@ -33,4 +33,14 @@ RSpec.describe SheetWriter do
     expect(client.prompt).to match(/no lyrics/i)
     expect(client.prompt).to match(/no melod/i)
   end
+
+  it "asks which bar the song is in" do
+    described_class.new(client: client).call("We Wish You a Merry Christmas")
+    expect(client.prompt).to include('"beats": 4', "3 for a song in 3/4")
+  end
+
+  it "reads a song in three" do
+    waltz = described_class.new(client: client.class.new(JSON.parse(answer).merge("beats" => 3).to_json)).call("a carol")
+    expect(waltz.beats).to eq(3)
+  end
 end

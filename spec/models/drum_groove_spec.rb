@@ -34,4 +34,14 @@ RSpec.describe DrumGroove do
       end
     end
   end
+
+  it "has grooves of its own for bars of twelve sixteenths" do
+    expect(DrumGroove.names(12)).to include(:waltz, :ballad, :rock, :shuffle)
+    expect(DrumGroove.names(16)).to eq(DrumGroove::NAMES)
+    expect(DrumGroove.fetch(:waltz, 12)[:kick].map(&:first)).to eq([0])
+  end
+
+  it "names the groove a bar starts from" do
+    expect([DrumGroove.default(16), DrumGroove.default(12)]).to eq([:rock, :waltz])
+  end
 end

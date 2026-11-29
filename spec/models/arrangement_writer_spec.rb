@@ -59,4 +59,11 @@ RSpec.describe ArrangementWriter do
     described_class.new(client: client).call(half)
     expect(client.prompt).to include("2 beats per entry", "run on across")
   end
+
+  it "asks for twelve-step patterns and three-four grooves for a song in three" do
+    waltz = SongSheet.from_h(sheet.to_h.merge("beats" => 3))
+    described_class.new(client: client).call(waltz)
+    expect(client.prompt).to include("one bar of 3/4 per entry", "12 characters each", "waltz", '"comp": "x...x.x.x.x."')
+    expect(client.prompt).not_to include("16 characters", "four_floor")
+  end
 end

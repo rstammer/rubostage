@@ -58,4 +58,9 @@ RSpec.describe RiffTrack do
       expect { track.validate! }.to raise_error(Tab::Invalid, /Verse \(Bass\)/)
     end
   end
+
+  it "reads its tabs in the bar of the song" do
+    track = described_class.from_h({"bass_tabs" => {"Verse" => "G|------------|\nD|------------|\nA|------------|\nE|3---3---3---|\n"}}, 12)
+    expect(track.validate!.bass_tab("Verse").steps).to eq(12)
+  end
 end

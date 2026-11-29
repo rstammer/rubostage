@@ -111,4 +111,34 @@ RSpec.describe Arrangement do
       expect(a.section("Verse").guitar).to eq(:strum)
     end
   end
+
+  describe "in three-four time" do
+    let(:waltz) { SongSheet.from_h(sheet.to_h.merge("beats" => 3)) }
+
+    def part(given = {})
+      described_class.from_h({"sections" => {"Verse" => given}}, waltz).section("Verse")
+    end
+
+    it "plays a waltz in twelve-step patterns unless told otherwise" do
+      expect(part.groove).to eq(:waltz)
+      expect(part.to_h.values_at("kick", "comp", "bass").map(&:length)).to eq([12, 12, 12])
+    end
+
+    it "takes twelve-step patterns and turns down sixteen" do
+      expect(part("bass" => "1...5...5...").bass).to eq([[0, 0], [4, 7], [8, 7]])
+      expect { part("comp" => "x...x...x...x...") }.to raise_error(Arrangement::Invalid, /comp needs 12 steps/)
+    end
+
+    it "falls back to the waltz for a groove that only runs in four" do
+      expect(part("groove" => "funk").groove).to eq(:waltz)
+      expect(part("groove" => "ballad").groove).to eq(:ballad)
+    end
+
+    it "keeps every drum hit inside the bar" do
+      DrumGroove.names(12).each do |name|
+        steps = part("groove" => name.to_s).drum_hits.values.flatten(1).map(&:first)
+        expect(steps).to all(be < 12)
+      end
+    end
+  end
 end

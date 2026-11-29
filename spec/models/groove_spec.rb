@@ -237,4 +237,43 @@ RSpec.describe Groove do
       expect(described_class.new(sheet, riffs: RiffTrack.from_h({})).code).not_to include("live_loop :riff")
     end
   end
+
+  describe "in three-four time" do
+    let(:waltz) do
+      SongSheet.from_h(
+        "title" => "Carol", "artist" => "Traditional", "key" => "G", "bpm" => 140, "beats" => 3,
+        "sections" => [{"name" => "Verse", "bars" => [["G"], ["C"], ["C", "D7"], ["G"]]}], "form" => ["Verse"]
+      )
+    end
+
+    it "gives every bar three beats" do
+      expect(described_class.new(waltz).timeline.map { |step| step[:beats] }).to eq([3, 3, 2, 1, 3])
+    end
+
+    it "counts in with three clicks" do
+      code = described_class.new(waltz).code
+      expect(code).to include("Three clicks lead in.", "3.times do")
+      expect(code).not_to include("4.times do")
+    end
+
+    it "puts the kick on the one of every bar in the plain groove" do
+      code = described_class.new(waltz).code
+      expect(code).to include("count % 3 == 0")
+      expect(code).not_to include("count.even?")
+      expect(CodeCheck.problems(code)).to be_empty
+    end
+
+    it "runs the arranged patterns in bars of twelve and phrases of four bars" do
+      code = described_class.new(waltz, arrangement: Arrangement.from_h({"sections" => {}}, waltz)).code
+      expect(code).to include("step = slot % 12", "into % 12 == 0", "slots >= 48")
+      expect(code).not_to include("% 16")
+      expect(CodeCheck.problems(code)).to be_empty
+    end
+
+    it "leaves four-four as it was" do
+      code = described_class.new(sheet, arrangement: Arrangement.from_h({"sections" => {}}, sheet)).code
+      expect(code).to include("Four clicks lead in.", "4.times do", "step = slot % 16", "slots >= 64")
+      expect(described_class.new(sheet).code).to include("count.even?")
+    end
+  end
 end

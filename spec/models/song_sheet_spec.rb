@@ -108,12 +108,37 @@ RSpec.describe SongSheet do
     end
 
     it "takes no other length" do
-      expect { described_class.from_h(data.merge("beats" => 3)) }.to raise_error(SongSheet::Invalid, /beats/)
+      expect { described_class.from_h(data.merge("beats" => 5)) }.to raise_error(SongSheet::Invalid, /beats/)
     end
 
     it "gives each chord its share of a two-beat bar" do
       sheet = described_class.from_h(data.merge("beats" => 2, "sections" => [{"name" => "Verse", "bars" => [["C"], [], ["F", "G"]]}], "form" => ["Verse"]))
       expect(sheet.sections.first.steps(sheet.beats).map(&:last)).to eq([4, 1, 1])
+    end
+  end
+
+  describe "three-four time" do
+    let(:waltz) { described_class.from_h(data.merge("beats" => 3)) }
+
+    it "is a bar the sheet can have" do
+      expect(waltz.beats).to eq(3)
+      expect(waltz.to_h["beats"]).to eq(3)
+    end
+
+    it "has bars of twelve sixteenths and is counted in with three" do
+      expect([waltz.bar_steps, waltz.count_in]).to eq([12, 3])
+    end
+
+    it "leaves the other bars at sixteen sixteenths and a count of four" do
+      [4, 2].each do |beats|
+        sheet = described_class.from_h(data.merge("beats" => beats))
+        expect([sheet.bar_steps, sheet.count_in]).to eq([16, 4])
+      end
+    end
+
+    it "gives the first of two chords in a bar two beats and the second one" do
+      section = SongSheet::Section.from_h("name" => "Verse", "bars" => [["C", "D7"], ["G"]])
+      expect(section.steps(3).map { |chord, beats| [chord.to_s, beats] }).to eq([["C", 2], ["D7", 1], ["G", 3]])
     end
   end
 end

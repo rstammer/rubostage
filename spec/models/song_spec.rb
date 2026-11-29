@@ -94,4 +94,20 @@ RSpec.describe Song do
       expect(song.recording_path.to_s).to start_with(Rails.root.join("storage/recordings").to_s)
     end
   end
+
+  describe "in three-four time" do
+    let(:song) { create(:song, :ready) }
+
+    before { song.update!(sheet: song.sheet.merge("beats" => 3)) }
+
+    it "records three beats of count-in and three to the bar" do
+      expect(song.recording_seconds).to be_within(0.01).of(15 * 60.0 / 122 + 4)
+    end
+
+    it "reads its riffs in bars of twelve" do
+      song.update!(riff_track: {"bass_tabs" => {"Verse" => "G|------------|\nD|------------|\nA|------------|\nE|0---0---0---|\n"}})
+      expect(song.riffs.bass_tab("Verse").steps).to eq(12)
+      expect(CodeCheck.problems(song.groove.code)).to be_empty
+    end
+  end
 end

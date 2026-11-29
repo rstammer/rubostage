@@ -1,6 +1,6 @@
 # One section of a lead sheet: a name and its bars. A bar holds one chord, or
-# two that split it in half, or none: an empty bar (written "%" on a chart)
-# holds the chord before it for another bar.
+# two that split it in half (in three-four: two beats, then one), or none: an
+# empty bar (written "%" on a chart) holds the chord before it for another bar.
 class SongSheet::Section
   HOLD = "%"
 
@@ -37,7 +37,8 @@ class SongSheet::Section
       if bar.empty?
         steps.last[1] += beats
       else
-        bar.each { |chord| steps << [chord, beats / bar.size] }
+        shares = (bar.size == 1) ? [beats] : [beats - beats / 2, beats / 2]
+        bar.zip(shares) { |chord, share| steps << [chord, share] }
       end
     end
   end

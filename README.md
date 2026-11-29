@@ -141,8 +141,9 @@ flowchart LR
    through the form and cues each section, the voices `sync` to it. The code is
    checked (`CodeCheck`) before it is sent.
 3. **`ArrangeSongJob`** asks for the full arrangement as JSON, not as code:
-   sounds from a fixed list, 16-step patterns, drum grooves
-   (`rock`, `halftime`, `shuffle`, `funk`, `four_floor`, `punk`, `ballad`),
+   sounds from a fixed list, patterns a bar long (16 steps, 12 in 3/4), drum
+   grooves (`rock`, `halftime`, `shuffle`, `funk`, `four_floor`, `punk`,
+   `ballad`; in 3/4 `waltz`, `ballad`, `rock`, `shuffle`),
    guitar styles and energy 1–3 per part. rubostage writes the code itself, so
    the AI cannot break the music.
 4. Sonic Pi sends every chord step over OSC to UDP port 4570. **`StepListener`**
@@ -272,7 +273,7 @@ A|0-------0---3---|
 E|--------------1-|
 ```
 
-One character is a sixteenth, 16 per bar. `x` is a dead note, `-` lets it ring.
+One character is a sixteenth, 16 per bar (12 in 3/4). `x` is a dead note, `-` lets it ring.
 Tunings: standard, drop D, half a step down and D standard; the bass follows
 the guitar's lowest four strings an octave down. Riffs repeat until their
 section ends. Where the bass plays a riff, the arranged bass line rests.

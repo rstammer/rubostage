@@ -1,6 +1,7 @@
 <% field = "field mt-2 w-full px-3 py-2 text-lg" %>
 <% label = "eyebrow block" %>
 <% card = "sheet p-5 sm:p-7" %>
+<% bar_steps = SongSheet.bar_steps(@editor.beats) %>
 
 <% if @editor.error %>
   <p class="sheet mt-8 flex items-center gap-3 px-5 py-4 text-lg">
@@ -30,8 +31,8 @@
       </div>
       <div>
         <%= label_tag "song_beats", "Takt", class: label %>
-        <%= select_tag "song[beats]", options_for_select({"4/4" => 4, "2/4" => 2}, @editor.beats), id: "song_beats", class: field,
-              title: "2/4: Die Akkorde wechseln alle zwei Schläge, die Band spielt ruhig im Vierertakt weiter." %>
+        <%= select_tag "song[beats]", options_for_select({"4/4" => 4, "3/4" => 3, "2/4" => 2}, @editor.beats), id: "song_beats", class: field,
+              title: "3/4: Die Band spielt im Dreiertakt. 2/4: Die Akkorde wechseln alle zwei Schläge, die Band spielt ruhig im Vierertakt weiter." %>
       </div>
     </div>
   </section>
@@ -74,7 +75,7 @@
             id: "song_tone", class: field %>
     </div>
     <p class="text-muted sm:col-span-2">
-      Ein Zeichen ist eine Sechzehntel, ein Takt hat 16 Zeichen zwischen zwei <code>|</code>. Oben steht die hohe Saite.
+      Ein Zeichen ist eine Sechzehntel, ein Takt hat 16 Zeichen zwischen zwei <code>|</code>, im 3/4-Takt 12. Oben steht die hohe Saite.
       Zahl = Bund, <code>x</code> = gedämpft, <code>-</code> = klingen lassen. Längere Riffs als weiterer Block von sechs Zeilen.
       Ein Riff wiederholt sich, bis sein Teil zu Ende ist.
     </p>
@@ -120,7 +121,7 @@
           <div>
             <%= label_tag id.call(:groove), "Groove", class: label %>
             <%= select_tag name.call(:groove), options_for_select(
-                  DrumGroove::NAMES.map(&:to_s) + (row.groove == "custom" ? ["custom"] : []), row.groove || "rock"),
+                  DrumGroove.names(bar_steps).map(&:to_s) + (row.groove == "custom" ? ["custom"] : []), row.groove || DrumGroove.default(bar_steps).to_s),
                   id: id.call(:groove), class: field %>
           </div>
           <div>

@@ -1,14 +1,15 @@
 # Changes how the band plays: the sounds, and per section its energy, drum
-# groove, guitar part and sixteen-step patterns. Only what is given changes.
+# groove, guitar part and patterns a bar long. Only what is given changes.
 class SongTools::EditBand < SongTools::Tool
-  PATTERN = "16 characters, one per sixteenth note"
+  PATTERN = "one character per sixteenth note of a bar: 16, or 12 in a song in 3/4 (beats 3)"
 
   define(
     name: "edit_band",
     activity: "ändert die Band",
     description: "Change how the band plays the song. Give only what changes. Patterns are #{PATTERN}: " \
       "drums and comp use \"x\" or \".\", bass uses \"1\" (root), \"5\" (fifth), \"8\" (octave) or \".\". " \
-      "Named grooves bring their own drums; to spell out kick, snare and hats, set groove to \"custom\". " \
+      "Named grooves bring their own drums; a song in 3/4 has #{DrumGroove.names(12).join(", ")}, " \
+      "the others #{DrumGroove.names(16).join(", ")}. To spell out kick, snare and hats, set groove to \"custom\". " \
       "The busker can undo every change.",
     input_schema: {
       type: "object",
@@ -30,9 +31,9 @@ class SongTools::EditBand < SongTools::Tool
             properties: {
               name: {type: "string"},
               energy: {type: "integer", minimum: 1, maximum: 3},
-              groove: {type: "string", enum: (DrumGroove::NAMES + [:custom]).map(&:to_s)},
+              groove: {type: "string", enum: (DrumGroove::ALL + [:custom]).map(&:to_s)},
               swing: {type: "number", minimum: 0, maximum: Arrangement::Part::MAX_SWING},
-              fill: {type: "boolean", description: "Tom fill at the end of a sixteen-beat phrase."},
+              fill: {type: "boolean", description: "Tom fill at the end of a four-bar phrase."},
               guitar: {type: "string", enum: Arrangement::Part::GUITARS.map(&:to_s)},
               pad: {type: "boolean"},
               **%w[kick snare hat open_hat comp bass].to_h { |name| [name.to_sym, {type: "string", description: PATTERN}] }

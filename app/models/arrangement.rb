@@ -1,5 +1,5 @@
 # Stage two of a play-along: how the band plays each section. Sounds come
-# from a fixed list and patterns are sixteen-step strings, so whatever comes
+# from a fixed list and patterns are strings a bar long, so whatever comes
 # back, Groove can always turn it into code that runs and stays in step.
 class Arrangement
   class Invalid < StandardError; end
@@ -32,7 +32,7 @@ class Arrangement
     sounds[:distorted] = given["distorted"] == true
 
     sections = data["sections"].to_h
-    parts = sheet.sections.to_h { |s| [s.name, Arrangement::Part.from_h(sections[s.name], distorted: sounds[:distorted])] }
+    parts = sheet.sections.to_h { |s| [s.name, Arrangement::Part.from_h(sections[s.name], distorted: sounds[:distorted], steps: sheet.bar_steps)] }
     new(sounds, parts)
   end
 

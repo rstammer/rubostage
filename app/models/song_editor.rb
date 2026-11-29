@@ -49,16 +49,17 @@ class SongEditor
   def arranged? = song.arrangement.present?
 
   def save
-    before = song.lead_sheet&.structure
+    old_sheet = song.lead_sheet
+    before = old_sheet&.structure
     sheet = build_sheet
     riffs = RiffTrack.from_h({
       "tuning" => tuning, "tone" => tone,
       "tabs" => kept_rows.to_h { |row| [row.name, row.tab] },
       "bass_tabs" => kept_rows.to_h { |row| [row.name, row.bass_tab] }
-    }).validate!
+    }, sheet.bar_steps).validate!
     song.update!(
       title: sheet.title, artist: sheet.artist, key: sheet.key, bpm: sheet.bpm, sheet: sheet.to_h,
-      arrangement: (build_arrangement(sheet).to_h if arranged?), riff_track: riffs.to_h, status: "ready",
+      arrangement: (build_arrangement(sheet, old_sheet).to_h if arranged?), riff_track: riffs.to_h, status: "ready",
       lyrics: lyrics.presence
     )
     song.rebuild_code!
@@ -85,8 +86,13 @@ class SongEditor
     )
   end
 
-  def build_arrangement(sheet)
+  # A bar of another length has no use for the old patterns: the band starts
+  # over from the patterns of the new bar and keeps energy, guitar and sounds.
+  def build_arrangement(sheet, old_sheet)
     old_parts = song.arrangement["sections"].to_h
+    if old_sheet && old_sheet.bar_steps != sheet.bar_steps
+      old_parts = old_parts.transform_values { |part| part.to_h.except(*Arrangement::Part::PATTERNS) }
+    end
     parts = kept_rows.to_h { |row| [row.name, old_parts.fetch(row.original, {}).merge(row.arrangement_fields)] }
     Arrangement.from_h(song.arrangement.merge("sections" => parts), sheet)
   end

@@ -13,6 +13,7 @@ class SheetWriter
         "title": "...", "artist": "...",
         "key": "B",
         "bpm": 122,
+        "beats": 4,
         "sections": [
           {"name": "Verse", "bars": [["B"], ["C#m"], ["G#m"], ["E", "F#"]]}
         ],
@@ -20,8 +21,10 @@ class SheetWriter
       }
 
     Rules:
-    - Chords as the song is commonly played, in the original key, one bar of
-      4/4 per entry; a bar holds one chord or two that split it in half.
+    - "beats" is the bar: 4 for a song in 4/4, 3 for a song in 3/4.
+    - Chords as the song is commonly played, in the original key, one bar per
+      entry; a bar holds one chord or two that split it in half (in 3/4: two
+      beats, then one).
     - Chord symbols like C, C#m, Bb7, Fmaj7, Dsus4, A/C#. Nothing else in a bar.
     - "bpm" is a whole number. "form" lists section names in playing order and
       may repeat them; every name must be one of the sections.

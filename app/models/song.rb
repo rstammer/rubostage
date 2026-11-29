@@ -65,7 +65,7 @@ class Song < ApplicationRecord
   end
 
   def riffs
-    RiffTrack.from_h(riff_track) if riff_track.present?
+    RiffTrack.from_h(riff_track, lead_sheet&.bar_steps || Tab::STEPS_PER_BAR) if riff_track.present?
   end
 
   # Every chord of the sheet once, in the order they first come, with how
@@ -97,13 +97,12 @@ class Song < ApplicationRecord
   # One take of the song as a WAV: Sonic Pi cannot render faster than it
   # plays, so the take runs as long as the song, from the count-in to the
   # ring of the closing chord.
-  COUNT_IN_BEATS = 4
   RING_OUT_SECONDS = 4
 
   def recording_seconds
     sheet = lead_sheet
     beats = sheet.played_sections.sum { |section| section.steps(sheet.beats).sum(&:last) }
-    (COUNT_IN_BEATS + beats) * 60.0 / sheet.bpm + RING_OUT_SECONDS
+    (sheet.count_in + beats) * 60.0 / sheet.bpm + RING_OUT_SECONDS
   end
 
   def recording_path

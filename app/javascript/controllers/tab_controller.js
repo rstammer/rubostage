@@ -1,6 +1,8 @@
 import { Controller } from "@hotwired/stimulus"
 
-const BAR = 16
+// Sixteenths in a bar: twelve in three-four, as the bar is set in the form
+// right now, sixteen otherwise. SongSheet.bar_steps says the same.
+const barSteps = () => (document.getElementById("song_beats")?.value === "3" ? 12 : 16)
 const LABEL = /^\s*([A-Ga-g][#b]?)?\s*\|/
 
 // Helps type a tab. "+ Takt" adds an empty bar to the last block of lines
@@ -22,7 +24,7 @@ export default class extends Controller {
     if (lines.length === 0) lines = this.stringsValue.map((name) => `${name}|`)
     if (lines.length % count !== 0) return this.check()
 
-    const empty = "-".repeat(BAR) + "|"
+    const empty = "-".repeat(barSteps()) + "|"
     lines = lines.map((line, i) => (i >= lines.length - count ? line + empty : line))
     this.inputTarget.value = lines.join("\n") + "\n"
     this.check()
@@ -38,14 +40,15 @@ export default class extends Controller {
     const count = this.stringsValue.length
     if (lines.length % count !== 0) return `${lines.length} Zeilen – ein Tab braucht ${count} pro Block, eine je Saite.`
 
+    const bar = barSteps()
     let bars = 0
     for (let start = 0; start < lines.length; start += count) {
       const counts = []
       for (const line of lines.slice(start, start + count)) {
         const name = (line.match(LABEL) || [])[1] || "?"
         const parts = line.replace(LABEL, "").split("|").filter((part) => part !== "")
-        const wrong = parts.findIndex((part) => part.length !== BAR)
-        if (wrong >= 0) return `Saite ${name}, Takt ${wrong + 1}: ${parts[wrong].length} Zeichen, braucht ${BAR}.`
+        const wrong = parts.findIndex((part) => part.length !== bar)
+        if (wrong >= 0) return `Saite ${name}, Takt ${wrong + 1}: ${parts[wrong].length} Zeichen, braucht ${bar}.`
         counts.push(parts.length)
       }
       if (new Set(counts).size > 1) return "Die Saiten haben unterschiedlich viele Takte."

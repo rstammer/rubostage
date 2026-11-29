@@ -151,9 +151,9 @@ RSpec.describe "Songs", type: :request do
       expect(response.body).to include('name="song[lyrics]"', "Songtext")
     end
 
-    it "lets the bar be four or two beats" do
+    it "lets the bar be four, three or two beats" do
       get edit_song_path(song)
-      expect(response.body).to include('name="song[beats]"', "2/4")
+      expect(response.body).to include('name="song[beats]"', "3/4", "2/4")
     end
 
     it "offers a guitar and a bass riff per section, each behind a tick" do

@@ -9,6 +9,7 @@ class SongTools::EditSheet < SongTools::Tool
     activity: "ändert das Gerüst",
     description: "Change the song's sheet. Give only what changes. Chords are written like the " \
       "chart: bars split by \"|\", chords within a bar by spaces, \"%\" holds the chord before. " \
+      "beats is the bar: 4, 3 for 3/4, or 2 for chords that change every two beats under a band in four. " \
       "A section given by a name that does not exist yet is added; add it to the form too. " \
       "Riffs are changed with edit_riffs. The busker can undo every change.",
     input_schema: {

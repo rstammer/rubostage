@@ -9,7 +9,7 @@
 #
 # The top line is the high string. Bars are sixteen characters between bar
 # lines; a longer riff continues in further bars or in a second block of six
-# lines. A fret number is a note, "x" a muted dead note, "-" lets the string
+# lines. In three-four a bar is twelve characters. A fret number is a note, "x" a muted dead note, "-" lets the string
 # ring. Bends, slides and hammer-ons are read as plain frets.
 #
 # The fingering comes from whoever writes the tab: it is played as written,
@@ -50,7 +50,7 @@ class Tab
   # Notes as [step, pitch, steps held]; a dead note is held for 0 steps.
   attr_reader :steps, :notes
 
-  def self.parse(text, tuning: "standard", bass: false)
+  def self.parse(text, tuning: "standard", bass: false, bar: STEPS_PER_BAR)
     open_strings = open_strings(tuning, bass)
     count = open_strings.size
     lines = text.to_s.lines.map(&:strip).reject(&:empty?)
@@ -62,21 +62,21 @@ class Tab
 
     strings = Array.new(count) { +"" }
     lines.each_slice(count) do |block|
-      read_block(block).each_with_index { |steps, i| strings[i] << steps }
+      read_block(block, bar).each_with_index { |steps, i| strings[i] << steps }
     end
     new(strings, open_strings.reverse)
   end
 
   # The lines of one block, as the steps of each string with labels and
   # bar lines taken out.
-  def self.read_block(block)
+  def self.read_block(block, bar)
     strings = block.each_with_index.map do |line, i|
       label = line[LABEL, 1] || "line #{i + 1}"
       bars = line.sub(LABEL, "").split("|").reject(&:empty?)
-      bars.each_with_index do |bar, n|
-        next if bar.length == STEPS_PER_BAR
+      bars.each_with_index do |steps, n|
+        next if steps.length == bar
 
-        raise Invalid, "#{label} string, bar #{n + 1}: #{bar.length} steps, needs #{STEPS_PER_BAR}"
+        raise Invalid, "#{label} string, bar #{n + 1}: #{steps.length} steps, needs #{bar}"
       end
       [label, bars]
     end
