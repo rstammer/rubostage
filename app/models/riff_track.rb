@@ -1,9 +1,9 @@
 # The riffs written for a song: per section a guitar tab, a bass tab or
 # both, the tuning they are fretted in, and whether the guitar plays crunchy
-# or clean. Groove turns each into a voice of its own; the guitar's sits on
+# or clean, or a piano plays its notes instead. Groove turns each into a voice of its own; the guitar's sits on
 # top of the arrangement, the bass's takes the place of the bass line.
 class RiffTrack
-  TONES = %w[crunch clean].freeze
+  TONES = %w[crunch clean piano].freeze
 
   attr_reader :tuning, :tone, :tabs, :bass_tabs
 

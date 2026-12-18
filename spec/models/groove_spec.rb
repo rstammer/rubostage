@@ -228,6 +228,15 @@ RSpec.describe Groove do
       expect(voice).to include("with_fx :reverb, room: 0.4, mix: 0.2, amp: riff[2]")
     end
 
+    it "plays piano riffs on the piano, each note for as long as the tab holds it" do
+      piano = RiffTrack.from_h({"tone" => "piano", "tabs" => {"Verse" => verse_tab}})
+      code = described_class.new(sheet, riffs: piano).code
+      voice = code[code.index("live_loop :riff")..]
+      expect(voice).to include("use_synth :piano", "with_fx :reverb, room: 0.6, mix: 0.3, amp: riff[2]")
+      expect(voice).to include("play pitch, sustain: held * 0.25, release: 0.5, amp: 0.5")
+      expect(CodeCheck.problems(code)).to be_empty
+    end
+
     it "is code Sonic Pi will accept, also when swapped in" do
       expect(CodeCheck.problems(with_riffs.code)).to be_empty
       expect(with_riffs.voices_code).to include("live_loop :riff")

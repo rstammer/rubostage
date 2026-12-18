@@ -46,6 +46,9 @@ von der KI (Wunsch, `origin: "wish"`) oder aus dem leeren Editor
    vier Gitarrensaiten −12, folgt der Stimmung). Ein Bass-Riff lässt die
    Basslinie in seinem Teil pausieren (`unless bass_riffs[form[pos]]`).
    Häkchen setzen füllt ein leeres Tab-Feld mit Saiten + leerem Takt (`reveal`).
+   **Klang der Riffs** (`RiffTrack::TONES`, `Groove::RIFF_TONES`): verzerrt,
+   clean oder Piano. Piano spielt die Töne des Gitarren-Tabs auf `:piano`; so
+   entsteht eine Klavierstimme mit Übergängen, die der Editor schreiben kann.
 8. **WAV-Export** (`RecordSongJob`): spielt den Song einmal ohne Schleife in
    Echtzeit durch und schneidet mit (Sonic Pi kann nicht schneller rendern),
    Dauer = Einzähler + Form + 4 s Ausklang. Liegt unter

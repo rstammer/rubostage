@@ -6,7 +6,7 @@ class SongTools::EditRiffs < SongTools::Tool
   define(
     name: "edit_riffs",
     activity: "ändert die Riffs",
-    description: "Change the riffs. tone is how guitar riffs sound (crunch = distorted, clean); tuning is " \
+    description: "Change the riffs. tone is how guitar riffs sound (crunch = distorted, clean, or piano = played on a piano instead); tuning is " \
       "what the tabs are fretted in. A guitar tab has six lines, high string on top, a bass tab four; " \
       "each bar is sixteen characters between two \"|\", twelve in a song in 3/4: a number is a fret, \"x\" a muted note, \"-\" lets " \
       "it ring. A riff repeats until its section ends; a bass tab silences the bass line in its section. " \

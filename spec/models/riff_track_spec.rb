@@ -18,6 +18,10 @@ RSpec.describe RiffTrack do
     expect(track.tab("Chorus")).to be_nil
   end
 
+  it "can be played on the piano" do
+    expect(described_class.from_h({"tone" => "piano"}).tone).to eq("piano")
+  end
+
   it "plays crunchy in standard tuning unless told otherwise" do
     track = described_class.from_h({})
     expect([track.tuning, track.tone]).to eq(%w[standard crunch])

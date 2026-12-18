@@ -71,7 +71,7 @@
     </div>
     <div>
       <%= label_tag "song_tone", "Klang der Riffs", class: label %>
-      <%= select_tag "song[tone]", options_for_select({"Verzerrt" => "crunch", "Clean" => "clean"}, @editor.tone),
+      <%= select_tag "song[tone]", options_for_select({"Verzerrt" => "crunch", "Clean" => "clean", "Piano" => "piano"}, @editor.tone),
             id: "song_tone", class: field %>
     </div>
     <p class="text-muted sm:col-span-2">

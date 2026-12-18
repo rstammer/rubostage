@@ -419,18 +419,30 @@ class Groove
     RUBY
   end
 
+  # How each riff tone sounds: its synth, the effect around the voice and how
+  # a held note is played. Crunch is turned down after the distortion, which
+  # evens out whatever goes in.
+  RIFF_TONES = {
+    "crunch" => {synth: "dsaw", fx: ":distortion, distort: 0.8, amp: 0.3 * riff[2]",
+                 note: "play pitch, sustain: held * 0.25 - 0.1, release: 0.1, amp: 0.25, detune: 0.1"},
+    "clean" => {synth: "pluck", fx: ":reverb, room: 0.4, mix: 0.2, amp: riff[2]",
+                note: "play pitch, release: held * 0.25, amp: 0.4"},
+    "piano" => {synth: "piano", fx: ":reverb, room: 0.6, mix: 0.3, amp: riff[2]",
+                note: "play pitch, sustain: held * 0.25, release: 0.5, amp: 0.5"}
+  }.freeze
+
   # The riffs, played as written. A section's tab repeats until the
   # section ends; a note held for 0 steps is a muted dead note.
   def riff_voice
-    crunch = @riffs.tone == "crunch"
+    tone = RIFF_TONES.fetch(@riffs.tone)
     <<~RUBY
       live_loop :riff do
         pos = sync(:section)[0]
         stop if pos < 0
         riff = riffs[form[pos]]
         if riff
-          use_synth :#{crunch ? "dsaw" : "pluck"}
-          with_fx #{crunch ? ":distortion, distort: 0.8, amp: 0.3 * riff[2]" : ":reverb, room: 0.4, mix: 0.2, amp: riff[2]"} do
+          use_synth :#{tone[:synth]}
+          with_fx #{tone[:fx]} do
             with_fx :lpf, cutoff: 100 do
               (sections[form[pos]].sum { |entry| entry[2] } * 4).times do |slot|
                 step = slot % riff[0]
@@ -441,7 +453,7 @@ class Groove
                     if held == 0
                       play pitch, release: 0.05, amp: 0.15
                     else
-                      #{crunch ? "play pitch, sustain: held * 0.25 - 0.1, release: 0.1, amp: 0.25, detune: 0.1" : "play pitch, release: held * 0.25, amp: 0.4"}
+                      #{tone[:note]}
                     end
                   end
                 end
