@@ -36,7 +36,8 @@ von der KI (Wunsch, `origin: "wish"`) oder aus dem leeren Editor
    bei der KI). **Akkorde über dem Text** (`LyricSheet`): eine Zeile nur aus
    Akkorden gehört zur Textzeile darunter, Spalte = Silbe. Beim Spielen steht
    die laufende Zeile mit ihren Akkorden in „Jetzt“ (`NowPlaying#lyric`), der
-   klingende Akkord invertiert, darunter die nächste Zeile. Zuordnung: Absatz
+   klingende Akkord invertiert, darunter die nächsten vier Zeilen
+   (`NowPlaying::Lyric::AHEAD`, auch über den Absatz hinaus). Zuordnung: Absatz
    n ↔ Position n im Ablauf; in der Zeile zählt die Anzahl der Akkorde (so
    viele, wie der Teil spielt → Akkordnamen kommen vom Sheet). Geht das nicht
    auf, teilen sich die Zeilen die Zeit des Teils gleichmäßig. Links steht

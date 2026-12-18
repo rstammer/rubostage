@@ -1,11 +1,13 @@
 # The line of the lyrics that is sung right now, cut into pieces at its
-# chords, and the line that comes after it.
+# chords, and the lines that come after it, so the singer sees what is coming.
 class NowPlaying::Lyric
-  attr_reader :line, :pieces, :following
+  AHEAD = 4
 
-  def initialize(line, pieces, following)
+  attr_reader :line, :pieces, :upcoming
+
+  def initialize(line, pieces, upcoming)
     @line = line
     @pieces = pieces
-    @following = following
+    @upcoming = upcoming
   end
 end

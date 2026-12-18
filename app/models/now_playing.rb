@@ -58,7 +58,8 @@ class NowPlaying
     steps = sheet.played_sections[current.form_position].steps(sheet.beats)
     at, chord = stanza.at(current.position, steps.map(&:last))
     line = stanza.lines[at]
-    NowPlaying::Lyric.new(line, pieces_of(line, steps, chord), stanza.lines[at + 1] || stanzas[current.form_position + 1]&.lines&.first)
+    ahead = stanza.lines.drop(at + 1) + stanzas.drop(current.form_position + 1).flat_map(&:lines)
+    NowPlaying::Lyric.new(line, pieces_of(line, steps, chord), ahead.first(NowPlaying::Lyric::AHEAD))
   end
 
   def section_start?

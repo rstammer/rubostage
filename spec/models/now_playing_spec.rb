@@ -90,10 +90,24 @@ RSpec.describe NowPlaying do
       )
     end
 
-    it "takes the stanza of the form position, and knows the line after" do
-      expect(described_class.new(song, 1).lyric.following.text).to eq("hold you in my arms")
+    it "takes the stanza of the form position, and knows the lines after" do
+      expect(described_class.new(song, 1).lyric.upcoming.map(&:text)).to eq(["hold you in my arms"])
       expect(described_class.new(song, 2).lyric.line.text).to eq("hold you in my arms")
-      expect(described_class.new(song, 3).lyric.following).to be_nil
+      expect(described_class.new(song, 3).lyric.upcoming).to be_empty
+    end
+
+    it "looks four lines ahead, into the stanzas that follow" do
+      song.update!(lyrics: "one\ntwo\n\nthree\nfour\nfive\nsix")
+      expect(described_class.new(song, 0).lyric.upcoming.map(&:text)).to eq(%w[two three four five])
+      expect(described_class.new(song, 1).lyric.upcoming.map(&:text)).to eq(%w[three four five six])
+    end
+
+    it "lists the lines ahead in the panel, without room for chords over lines that have none" do
+      song.update!(lyrics: "one\ntwo\n\nthree\nfour\nfive\nsix")
+      html = ApplicationController.render(partial: "songs/now", locals: {now: described_class.new(song, 0)})
+      expect(html).to include("two", "three", "four", "five")
+      expect(html).not_to include("six")
+      expect(html.scan("lyric-line-bare").size).to eq(5)
     end
 
     it "is nothing when the lyrics have no stanza for the part, or there are none" do

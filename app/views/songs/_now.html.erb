@@ -14,9 +14,10 @@
       <span class="text-3xl opacity-80 sm:text-5xl">dann <span class="font-display opacity-100"><%= now.next_chord %></span></span>
     </div>
     <% if lyric %>
-      <p class="lyric-line mt-6 text-3xl sm:text-5xl"><%= render partial: "songs/lyric_piece", collection: lyric.pieces, as: :piece %></p>
-      <% if lyric.following %>
-        <p class="lyric-line lyric-line-next mt-5 text-xl sm:text-3xl"><%= render partial: "songs/lyric_piece", collection: lyric.following.segments, as: :piece %></p>
+      <%# A line without chords needs no row for them. %>
+      <p class="lyric-line <%= "lyric-line-bare" if lyric.line.chords.empty? %> mt-6 text-3xl sm:text-5xl"><%= render partial: "songs/lyric_piece", collection: lyric.pieces, as: :piece %></p>
+      <% lyric.upcoming.each_with_index do |line, index| %>
+        <p class="lyric-line lyric-line-next <%= "lyric-line-bare" if line.chords.empty? %> <%= index.zero? ? "mt-5" : "mt-2" %> text-xl sm:text-3xl"><%= render partial: "songs/lyric_piece", collection: line.segments, as: :piece %></p>
       <% end %>
     <% end %>
     <style>
