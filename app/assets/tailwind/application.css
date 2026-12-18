@@ -339,6 +339,52 @@
   .lyric-line-bare .lyric-chord {
     display: none;
   }
+
+  /* Only the lyrics: what plays is a strip, and under it the whole text in
+     columns. The fit controller sets the height, the number of columns and
+     the size of the type, so that all of it stands there at once. */
+  .now-strip-bar {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 0.5rem 1rem;
+  }
+  .now-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 1.25rem;
+    min-height: 3rem;
+  }
+  .lyrics-focus {
+    height: calc(100vh - var(--header-h, 7rem) - 8rem);
+    margin-top: 1.25rem;
+    overflow: hidden;
+    font-size: 1.5rem;
+    line-height: 1.28;
+    column-count: 3;
+    column-gap: 2.5em;
+    column-fill: auto;
+    column-rule: 2px solid color-mix(in srgb, var(--ink) 20%, transparent);
+    & p {
+      white-space: pre;
+      break-inside: avoid;
+      padding-bottom: 1.1em;
+    }
+  }
+  .lyrics-focus-flow {
+    overflow: visible;
+    & p {
+      white-space: pre-wrap;
+    }
+  }
+  .workspace-main-wide {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    @media (width >= 40rem) {
+      padding-top: 1.25rem;
+    }
+  }
   .lyric-piece {
     display: inline-flex;
     flex-direction: column;

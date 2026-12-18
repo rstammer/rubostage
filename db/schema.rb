@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_10_25_124538) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_18_162031) do
   create_table "settings", force: :cascade do |t|
     t.string "key", null: false
     t.string "value"
@@ -57,6 +57,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_25_124538) do
     t.string "folder"
     t.string "recording_status", default: "none", null: false
     t.text "lyrics"
+    t.boolean "lyrics_focus", default: false, null: false
     t.index ["folder"], name: "index_songs_on_folder", unique: true
   end
 

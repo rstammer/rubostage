@@ -46,6 +46,14 @@ von der KI (Wunsch, `origin: "wish"`) oder aus dem leeren Editor
    vier Gitarrensaiten −12, folgt der Stimmung). Ein Bass-Riff lässt die
    Basslinie in seinem Teil pausieren (`unless bass_riffs[form[pos]]`).
    Häkchen setzen füllt ein leeres Tab-Feld mit Saiten + leerem Takt (`reveal`).
+   **Nur Text** (`songs.lyrics_focus`, Taste T, `LyricsFocusController`): rastet
+   pro Song ein, für Songs, deren Akkorde sitzen und deren Text nicht. Die
+   Songseite zeigt dann oben nur einen roten Streifen (Akkord, „dann“, Teil;
+   eigener Rahmen `now_strip_frame`, sonst trägt Turbo das große Feld herüber)
+   und darunter den ganzen Text in Spalten. Der `fit`-Controller wählt
+   Spaltenzahl und Schriftgröße so, dass alles ohne Blättern und Scrollen
+   ins Fenster passt und keine Zeile umbricht; die Zuordnung Absatz ↔ Ablauf
+   spielt dort keine Rolle. Eingefahrene Seitenbereiche geben mehr Breite.
    **Klang der Riffs** (`RiffTrack::TONES`, `Groove::RIFF_TONES`): verzerrt,
    clean oder Piano. Piano spielt die Töne des Gitarren-Tabs auf `:piano`; so
    entsteht eine Klavierstimme mit Übergängen, die der Editor schreiben kann.

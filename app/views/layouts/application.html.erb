@@ -51,8 +51,10 @@
         page in the middle, the chat on the right. Both sides draw in. %>
     <div class="workspace" data-controller="sidebars">
       <%= render "layouts/sidebar_left" %>
-      <main class="workspace-main">
-        <div class="mx-auto max-w-5xl">
+      <%# A page that needs the whole width, like a song showing only its
+          lyrics, says so and sets its own measure. %>
+      <main class="workspace-main <%= "workspace-main-wide" if content_for?(:wide) %>">
+        <div class="mx-auto <%= content_for?(:wide) ? "max-w-none" : "max-w-5xl" %>">
           <% if flash[:notice] %>
             <p class="sheet mb-8 px-5 py-4 text-lg"><%= flash[:notice] %></p>
           <% end %>

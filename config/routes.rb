@@ -7,6 +7,7 @@ Rails.application.routes.draw do
     resource :playback, only: :create
     resource :command, only: :create
     resource :loop, only: :update
+    resource :lyrics_focus, only: :update
     resource :arrangement, only: :create
     resource :code, only: :create
     resource :recording, only: [:create, :show]

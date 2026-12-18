@@ -64,6 +64,9 @@ class Song < ApplicationRecord
     Arrangement.from_h(arrangement, lead_sheet) if arrangement.present?
   end
 
+  # Only the lyrics in the middle of the page, which takes lyrics to show.
+  def lyrics_focused? = lyrics_focus? && lyrics.present?
+
   def lyric_sheet
     LyricSheet.parse(lyrics)
   end

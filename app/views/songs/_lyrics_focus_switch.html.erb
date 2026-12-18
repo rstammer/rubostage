@@ -1,0 +1,11 @@
+<%# Latching: only the lyrics, in the middle of the page. In the strip over
+    the text it is the small button of the bars, yellow while it is on. %>
+<% if strip %>
+  <%= button_to "Nur Text", song_lyrics_focus_path(song, on: "0"), method: :patch,
+        class: "panel-button", data: {hotkey: "t"}, aria: {pressed: true}, title: "Zurück zur ganzen Songseite" %>
+<% else %>
+  <%= button_to song_lyrics_focus_path(song, on: "1"), method: :patch,
+        class: "footswitch", data: {hotkey: "t"}, aria: {pressed: false} do %>
+    <%= footswitch_cap(:text) %>Nur Text
+  <% end %>
+<% end %>

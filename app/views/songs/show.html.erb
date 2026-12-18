@@ -21,7 +21,29 @@
 <% else %>
   <% sheet = @song.lead_sheet %>
   <% content_for :keys, render("songs/keys") %>
+  <% focused = @song.lyrics_focused? %>
+  <% content_for :wide, "1" if focused %>
   <div data-controller="hotkeys" class="min-w-0">
+  <%= turbo_stream_from @song, :now %>
+  <% if focused %>
+    <%# Only the lyrics: what plays shrinks to a strip, and the whole text
+        stands under it at once, as large as the window allows. The rest of
+        the page is further down. The strip has a frame of its own, or Turbo
+        would carry the big panel over from the other view. %>
+    <div class="grille now-strip-bar">
+      <div id="now_strip_frame" class="min-w-0 flex-1" data-turbo-permanent>
+        <%= render "songs/now", now: NowPlaying.new(@song, nil) %>
+      </div>
+      <%= render "songs/lyrics_focus_switch", song: @song, strip: true %>
+    </div>
+    <div id="lyrics_focus" class="lyrics-focus" data-controller="fit">
+      <% @song.lyric_sheet.text_stanzas.each do |stanza| %>
+        <p data-fit-target="item"><%= stanza %></p>
+      <% end %>
+    </div>
+  <% end %>
+  <div class="mx-auto max-w-5xl">
+  <% unless focused %>
   <div class="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
     <div class="min-w-0">
       <p class="text-xl text-muted"><%= sheet.artist %></p>
@@ -51,14 +73,16 @@
     </dl>
   </div>
 
-  <%= turbo_stream_from @song, :now %>
+  <% end %>
   <section class="mt-10">
-    <%# The wrapper keeps the live panel when the page refreshes, e.g. as the
-        arrangement arrives. The panel itself must not be permanent: Turbo
-        would then ignore the streams that replace it. %>
-    <div id="now_playing_frame" data-turbo-permanent>
-      <%= render "songs/now", now: NowPlaying.new(@song, nil) %>
-    </div>
+    <% unless focused %>
+      <%# The wrapper keeps the live panel when the page refreshes, e.g. as the
+          arrangement arrives. The panel itself must not be permanent: Turbo
+          would then ignore the streams that replace it. %>
+      <div id="now_playing_frame" data-turbo-permanent>
+        <%= render "songs/now", now: NowPlaying.new(@song, nil) %>
+      </div>
+    <% end %>
 
     <div class="mt-10 flex flex-wrap items-start gap-x-6 gap-y-6">
       <%= button_to song_playback_path(@song), class: "footswitch footswitch-go", data: {hotkey: "p"} do %>
@@ -77,6 +101,9 @@
         <%= footswitch_cap(:end) %>Schluss
       <% end %>
       <%= render "songs/loop_switch", song: @song %>
+      <% if @song.lyrics.present? && !focused %>
+        <%= render "songs/lyrics_focus_switch", song: @song, strip: false %>
+      <% end %>
       <p id="queued" class="self-center text-lg" aria-live="polite" data-turbo-permanent></p>
     </div>
   </section>
@@ -214,6 +241,7 @@
       <%= button_to "Code neu bauen", song_code_path(@song), class: "ring-button",
             title: "Baut den Sonic-Pi-Code mit dem aktuellen Groove neu" %>
     </div>
+  </div>
   </div>
   </div>
 <% end %>
