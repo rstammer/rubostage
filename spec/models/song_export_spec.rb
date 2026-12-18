@@ -137,6 +137,17 @@ RSpec.describe SongExport do
     end
   end
 
+  describe "someone else's song, written into the editor by hand" do
+    let(:song) { create(:song, :ready, :manual) }
+
+    it "names whose song it is and is never called the writer's own" do
+      export.call
+      notes = dir.join("NOTES.md").read
+      expect(notes).to include("Song von **Muse**", "von Hand")
+      expect(notes).not_to include("Eigener Song", "ungeprüft")
+    end
+  end
+
   describe "a song written by hand" do
     let(:song) do
       create(:song, :ready, :manual, artist: "").tap { |s| s.update!(sheet: s.sheet.merge("artist" => "")) }

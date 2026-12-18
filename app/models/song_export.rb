@@ -126,7 +126,7 @@ class SongExport
 
   def header
     mark = "#{MARK_MD} The next export overwrites this file; to work on it by hand, take this line out first. -->"
-    return "#{mark}\n# #{@sheet.title}\n\nEigener Song, in rubostage geschrieben.\n" if @song.manual?
+    return "#{mark}\n# #{@sheet.title}\n\n#{written_by_hand}\n" if @song.manual?
 
     <<~MD
       #{mark}
@@ -137,6 +137,15 @@ class SongExport
       > Tonart, Tempo, Form und Akkorde hat die KI aus dem Gedächtnis geschrieben —
       > **ungeprüft**, nach Gehör gegenchecken. Der Songtext liegt bewusst nicht im Repo.
     MD
+  end
+
+  # A song put in by hand is the writer's own only when it names no one
+  # else: with an artist it is theirs, and only the sheet was written here.
+  def written_by_hand
+    return "Eigener Song, in rubostage geschrieben." if @sheet.artist.blank?
+
+    "Song von **#{@sheet.artist}**. Akkorde und Arrangement sind in rubostage von Hand geschrieben. " \
+      "Der Songtext liegt bewusst nicht im Repo."
   end
 
   def facts
