@@ -215,14 +215,23 @@ card in software, and streams what it plays to the browser over WebRTC. A
 
 ```bash
 docker build -t robostage .
-docker run --rm --shm-size=1g -p 3000:3000 -p 8889:8889 -p 8189:8189 \
+docker run --rm --name robostage --shm-size=1g -p 3000:3000 -p 8189:8189 \
   -e SECRET_KEY_BASE=$(openssl rand -hex 64) -e DISABLE_SSL=1 \
   -e STREAM_HOSTS=192.168.0.10 \
   -v robostage_storage:/rails/storage robostage
+docker exec -it robostage bin/rails login:set
 ```
 
 `STREAM_HOSTS` is an address your browser reaches the machine at; `127.0.0.1`
-will not do, browsers drop it. The AI is not in the container yet: `claude -p`
+will not do, browsers drop it. The sound itself comes over port 8189; the
+browser asks for it through the app.
+
+A stage on a server stands in the open, so there it asks for a **login**.
+There is one account and nobody can sign up: `bin/rails login:set` opens it,
+and sets a new password when the old one is forgotten. On a laptop the app
+asks for nothing; `LOGIN=1` or `LOGIN=0` says otherwise.
+
+The AI is not in the container yet: `claude -p`
 needs a login, so wishes and arrangements only work once another LLM client
 is wired in (see [Bring your own LLM](#bring-your-own-llm)).
 

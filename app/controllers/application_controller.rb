@@ -5,9 +5,14 @@ class ApplicationController < ActionController::Base
   # Changes to the importmap will invalidate the etag for HTML responses
   stale_when_importmap_changes
 
+  # On a server the stage stands in the open, and only the player may on it.
+  before_action :authenticate_user!, if: -> { Rails.configuration.x.login }
+
   helper_method :sidebar_song, :sidebar_state, :sidebar_tab
 
   private
+
+  def after_sign_out_path_for(_scope) = new_user_session_path
 
   # The song the sidebars are about: the one on the page, or else the one
   # last started, which the transport bar keeps at hand too.

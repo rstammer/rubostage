@@ -3,6 +3,10 @@ Rails.application.routes.draw do
 
   root "songs#index"
 
+  # One account, set on the server: nobody signs up or asks for a new password.
+  devise_for :users, only: :sessions, path: "", controllers: {sessions: "sessions"},
+    path_names: {sign_in: "login", sign_out: "logout"}
+
   resources :songs, only: [:index, :new, :create, :show, :edit, :update, :destroy] do
     resource :playback, only: :create
     resource :command, only: :create
@@ -22,4 +26,5 @@ Rails.application.routes.draw do
   resource :controls, only: :show
   resource :transport, only: :show
   resource :settings, only: [:show, :update]
+  resource :stream, only: :create
 end

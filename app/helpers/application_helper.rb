@@ -11,15 +11,12 @@ module ApplicationHelper
     loop: '<path d="M7 8a4 4 0 1 0 0 8c2.2 0 3.4-1.8 5-4s2.8-4 5-4a4 4 0 1 1 0 8c-2.2 0-3.4-1.8-5-4s-2.8-4-5-4z" fill="none" stroke="currentColor" stroke-width="2.4"/>'
   }.freeze
 
-  STREAM_PORT = 8889
-
   # The stream's address for the browser, or nil where Sonic Pi sounds on the
-  # machine itself. See config/initializers/stream.rb.
+  # machine itself: the app's own door to the stream beside it, or an
+  # address named outright. See config/initializers/stream.rb.
   def stream_url
     stream = Rails.configuration.x.stream
-    return "#{request.protocol}#{request.host}:#{STREAM_PORT}/stage/whep" if stream == :same_host
-
-    stream.presence
+    (stream == :same_host) ? stream_path : stream.presence
   end
 
   BRICKS = 5

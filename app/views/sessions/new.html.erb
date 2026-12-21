@@ -1,0 +1,28 @@
+<% content_for :title, "Anmelden – robostage" %>
+
+<p class="text-xl text-muted">Die Bühne steht auf einem Server</p>
+<h1 class="mt-1 text-6xl leading-[0.95] sm:text-7xl">Anmelden</h1>
+
+<% if flash[:alert] %>
+  <p class="sheet mt-8 flex items-center gap-3 px-5 py-4 text-lg" role="alert">
+    <span class="lamp lamp-on" aria-hidden="true"></span><%= flash[:alert] %>
+  </p>
+<% end %>
+
+<% field = "mt-1 block w-full border-0 border-b-2 border-grille-ink/50 bg-transparent px-0 pb-2 text-2xl text-grille-ink focus:border-grille-ink focus:ring-0 focus:outline-none" %>
+<%= form_with model: resource, scope: resource_name, url: session_path(resource_name), class: "grille mt-10 p-5 sm:p-7", data: {turbo: false} do |f| %>
+  <%= f.label :email, "E-Mail", class: "text-lg opacity-80" %>
+  <%= f.email_field :email, autofocus: true, autocomplete: "username", required: true, class: field %>
+
+  <%= f.label :password, "Passwort", class: "mt-6 block text-lg opacity-80" %>
+  <%= f.password_field :password, autocomplete: "current-password", required: true, class: field %>
+
+  <div class="mt-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
+    <label class="flex items-center gap-3 text-lg">
+      <%= f.check_box :remember_me, class: "size-5 accent-black" %>Auf diesem Gerät angemeldet bleiben
+    </label>
+    <button type="submit" class="footswitch footswitch-go text-grille-ink">
+      <%= footswitch_cap(:play) %>Anmelden
+    </button>
+  </div>
+<% end %>

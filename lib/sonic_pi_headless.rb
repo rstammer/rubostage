@@ -82,8 +82,10 @@ class SonicPiHeadless
   def streaming? = @stream_hosts.any?
 
   # Only what the stage needs: the encoder publishes over RTSP on loopback,
-  # the browser reads over WebRTC (WHEP). ICE over TCP on one fixed port, so
-  # the stream passes a port mapping and a plain firewall rule.
+  # the browser reads over WebRTC. Its offer (WHEP) comes in on loopback too,
+  # handed on by the app, so nobody reaches the stream past the app. The
+  # sound itself goes out as ICE over TCP on one fixed port, which passes a
+  # port mapping and a plain firewall rule.
   def stream_config
     <<~YAML
       logLevel: info
@@ -94,7 +96,7 @@ class SonicPiHeadless
       rtspAddress: 127.0.0.1:#{PORTS[:rtsp]}
       rtspTransports: [tcp]
       webrtc: yes
-      webrtcAddress: :#{PORTS[:whep]}
+      webrtcAddress: 127.0.0.1:#{PORTS[:whep]}
       webrtcLocalUDPAddress: ""
       webrtcLocalTCPAddress: :#{PORTS[:ice]}
       webrtcAdditionalHosts: [#{@stream_hosts.join(", ")}]

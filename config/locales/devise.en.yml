@@ -1,0 +1,14 @@
+# What the login says. The app speaks German to its player, as everywhere
+# else; only the sentences a login without sign-up and e-mail can reach.
+en:
+  devise:
+    failure:
+      already_authenticated: "Du bist schon angemeldet."
+      invalid: "E-Mail oder Passwort stimmt nicht."
+      not_found_in_database: "E-Mail oder Passwort stimmt nicht."
+      timeout: "Die Anmeldung ist abgelaufen. Melde dich neu an."
+      unauthenticated: "Erst anmelden."
+    sessions:
+      signed_in: ""
+      signed_out: ""
+      already_signed_out: ""

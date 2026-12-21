@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <%= render "layouts/head" %>
+  </head>
+
+  <%# The stage from outside: its name and the door, nothing of what is on it. %>
+  <body class="min-h-screen" data-controller="theme">
+    <header class="sticky top-0 z-40">
+      <nav class="control-bar" aria-label="Kontrollleiste">
+        <div class="flex items-stretch justify-between gap-x-6 pr-4 sm:pr-6">
+          <span class="nameplate">robostage</span>
+          <button type="button" class="flex shrink-0 items-center gap-2 self-center" data-action="theme#toggle"
+                  aria-label="Zwischen hell und dunkel wechseln">
+            <span class="panel-label hidden sm:inline">Hell</span>
+            <span class="toggle" aria-hidden="true"></span>
+            <span class="panel-label hidden sm:inline">Dunkel</span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main class="mx-auto max-w-2xl px-5 py-14 sm:py-24">
+      <%= yield %>
+    </main>
+  </body>
+</html>

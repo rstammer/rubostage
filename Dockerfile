@@ -6,11 +6,13 @@
 # talks OSC to Sonic Pi and hears its chord reports as it does on a laptop.
 #
 #   docker build -t robostage .
-#   docker run --rm --shm-size=1g -p 3000:3000 -p 8889:8889 -p 8189:8189 \
+#   docker run --rm --shm-size=1g -p 3000:3000 -p 8189:8189 \
 #     -e SECRET_KEY_BASE=$(openssl rand -hex 64) -e DISABLE_SSL=1 \
 #     -e STREAM_HOSTS=<an address your browser reaches this machine at> \
 #     -v robostage_storage:/rails/storage robostage
+#   docker exec -it <container> bin/rails login:set
 #
+# The app asks for a login there (LOGIN=0 turns that off for a try at home).
 # --shm-size: JACK and the engine talk over shared memory, and Docker's 64 MB
 # are not enough.
 
@@ -101,8 +103,9 @@ COPY --chown=rails:rails --from=build /rails /rails
 
 ENTRYPOINT ["/rails/bin/docker-entrypoint"]
 
-# The app, the stream's signalling (WHEP) and its media (ICE over TCP).
-EXPOSE 3000 8889 8189
+# The app and the stream's sound (ICE over TCP). The browser's offer for the
+# stream goes through the app.
+EXPOSE 3000 8189
 # bin/rails server, not Puma alone: the listener for Sonic Pi's chord reports
 # starts only inside a Rails server.
 CMD ["./bin/rails", "server", "-b", "0.0.0.0"]

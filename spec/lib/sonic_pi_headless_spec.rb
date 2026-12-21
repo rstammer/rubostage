@@ -62,6 +62,8 @@ RSpec.describe SonicPiHeadless do
       config = headless.stream_config
       expect(config).to include("webrtcAdditionalHosts: [stage.example, 192.0.2.7]")
       expect(config).to include("webrtcLocalTCPAddress: :8189", "rtspAddress: 127.0.0.1:8554")
+      # Offers come in through the app, so its login guards the sound too.
+      expect(config).to include("webrtcAddress: 127.0.0.1:8889")
     end
 
     it "starts the stream server on the config it wrote" do

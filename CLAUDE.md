@@ -225,9 +225,18 @@ zurück), `bin/docker-entrypoint` startet vor dem Server den Wächter.
 - **Mit `SONIC_PI_STATUS` gesetzt** liest `SonicPi.running` die Zustandsdatei
   statt der Prozessliste (Token aus `SONIC_PI_TOKEN`), `SonicPiApp.state`
   zeigt booting/restarting als „startet“, `launch` tut nichts.
+- **Login** (Devise, `User`, `SessionsController`): `config.x.login`, in
+  Production an, sonst aus (`LOGIN=1`/`LOGIN=0`). Ein Konto, keine
+  Registrierung, kein Passwort-Reset per Mail: `bin/rails login:set` legt es
+  an oder setzt ein neues Passwort (`User.keep`). Rate-Limit nach Adresse,
+  nicht nach Konto. Auch die Cable-Verbindung fragt dann nach dem Nutzer;
+  `/up` und der MCP-Endpunkt (eigenes Token) bleiben frei.
 - **Ton im Browser:** Knopf „Ton“ in der Kontrollleiste (`stream`-Controller,
   WHEP), nur wenn `config.x.stream` gesetzt ist (`STREAM_URL` oder
-  `STREAM_HOSTS`). `#stream` ist `data-turbo-permanent`, die Verbindung
+  `STREAM_HOSTS`). Mit `STREAM_HOSTS` geht das Angebot des Browsers durch die
+  App (`POST /stream`, `StreamsController`, `Whep`) an mediamtx auf Loopback:
+  der Ton liegt hinter Login und Zertifikat der App, nach außen muss nur
+  8189/TCP (ICE). `#stream` ist `data-turbo-permanent`, die Verbindung
   überlebt Seitenwechsel; bricht sie ab, holt er sie neu.
 - **Production ist ein Prozess**, wie Development: Jobs `:async`, Cable
   `async`, eine SQLite-Datei. Die Solid-Gems sind deshalb raus.
@@ -238,7 +247,7 @@ zurück), `bin/docker-entrypoint` startet vor dem Server den Wächter.
   verwerfen ICE-Kandidaten auf `127.0.0.1`, `STREAM_HOSTS` muss eine Adresse
   sein, die der Browser wirklich erreicht; Server nur über `bin/rails server`
   starten (sonst kein `StepListener`).
-- **Noch offen:** KI im Container (`claude -p` fehlt dort), Login,
+- **Noch offen:** KI im Container (`claude -p` fehlt dort),
   Latenzausgleich zwischen Lead-Sheet und Stream.
 
 ## Fallen in der App

@@ -48,7 +48,7 @@ export default class extends Controller {
       await peer.setLocalDescription(await peer.createOffer())
       await this.gathered(peer)
       const response = await fetch(this.urlValue, {
-        method: "POST", headers: { "Content-Type": "application/sdp" }, body: peer.localDescription.sdp
+        method: "POST", headers: this.headers, body: peer.localDescription.sdp
       })
       if (!response.ok) throw new Error(`stream answered ${response.status}`)
       await peer.setRemoteDescription({ type: "answer", sdp: await response.text() })
@@ -73,6 +73,15 @@ export default class extends Controller {
     this.show("starting")
     clearTimeout(this.again)
     this.again = setTimeout(() => { if (this.wanted) this.start() }, 2000)
+  }
+
+  // The app's own door to the stream wants the page's token, like any form;
+  // a stream server elsewhere would only stumble over it.
+  get headers() {
+    const headers = { "Content-Type": "application/sdp" }
+    const token = document.querySelector('meta[name="csrf-token"]')?.content
+    if (token && this.urlValue.startsWith("/")) headers["X-CSRF-Token"] = token
+    return headers
   }
 
   // The offer goes out in one piece, with all its candidates.

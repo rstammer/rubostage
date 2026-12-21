@@ -48,3 +48,6 @@ group :development do
 end
 
 gem "redcarpet", "~> 3.6"
+
+# The login, where the stage stands on a server.
+gem "devise"
