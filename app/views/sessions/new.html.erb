@@ -26,3 +26,9 @@
     </button>
   </div>
 <% end %>
+
+<% if (contact = Rails.configuration.x.contact).present? %>
+  <p class="mt-8 text-lg text-muted">
+    Kein Konto? Bei Interesse melde dich unter <%= mail_to contact, contact, class: "door-link" %>.
+  </p>
+<% end %>

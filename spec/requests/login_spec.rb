@@ -48,6 +48,25 @@ RSpec.describe "The login", type: :request do
       expect(response.body).not_to include("Starlight", "Einstellungen", "Mit Claude reden")
     end
 
+    it "says nothing about who to write to when the server names nobody" do
+      get new_user_session_path
+      expect(response.body).not_to include("mailto:")
+    end
+
+    context "when the server names someone to write to" do
+      around do |example|
+        Rails.configuration.x.contact = "someone@example.com"
+        example.run
+      ensure
+        Rails.configuration.x.contact = nil
+      end
+
+      it "tells a stranger at the login where to ask" do
+        get new_user_session_path
+        expect(response.body).to include("Interesse", 'href="mailto:someone@example.com"')
+      end
+    end
+
     it "lets the player in with the right password" do
       log_in
       expect(response).to redirect_to(root_path)

@@ -49,6 +49,8 @@ env:
     STREAM_HOSTS: 192.0.2.10
     # The songs folder, kept with the database.
     SONGS_ROOT: /rails/storage/songs
+    # Optional: who a stranger at the login can write to.
+    # CONTACT: you@example.com
 
 # The database, the recordings and the songs folder.
 volumes:

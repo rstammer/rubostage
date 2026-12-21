@@ -238,7 +238,8 @@ zurück), `bin/docker-entrypoint` startet vor dem Server den Wächter.
   Production an, sonst aus (`LOGIN=1`/`LOGIN=0`). Ein Konto, keine
   Registrierung, kein Passwort-Reset per Mail: `bin/rails login:set` legt es
   an oder setzt ein neues Passwort (`User.keep`). Rate-Limit nach Adresse,
-  nicht nach Konto. Auch die Cable-Verbindung fragt dann nach dem Nutzer;
+  nicht nach Konto. `CONTACT` (E-Mail) setzt unter das Formular einen
+  Hinweis, wohin sich Interessierte wenden. Auch die Cable-Verbindung fragt dann nach dem Nutzer;
   `/up` und der MCP-Endpunkt (eigenes Token) bleiben frei.
 - **Landing-Page** (`WelcomeController`, Layout `welcome`, `Showcase`):
   Ist der Login an, sieht ein Fremder unter `/` die Seite statt des Logins
