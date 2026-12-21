@@ -36,6 +36,10 @@ ENV RAILS_ENV="production" \
     BUNDLE_WITHOUT="development:test"
 
 # Sonic Pi comes as an AppImage with its own Ruby; unpacked, it needs no FUSE.
+# An AppImage marks itself in three bytes of its ELF header, and an emulator
+# takes it for no program at all because of them ("Exec format error" when
+# building for x64 on an ARM machine). Blanked once the hash is checked, they
+# are not missed: unpacking does not look at them.
 FROM base AS sonic-pi
 ARG SONIC_PI_VERSION=v5.0.0
 ARG TARGETARCH
@@ -45,6 +49,7 @@ RUN arch=$([ "$TARGETARCH" = "amd64" ] && echo x64 || echo "$TARGETARCH") && \
     curl -fsSLO "https://sonic-pi.net/files/releases/${SONIC_PI_VERSION}/${name}.AppImage" && \
     curl -fsSLO "https://sonic-pi.net/files/releases/${SONIC_PI_VERSION}/${name}-hashes.txt" && \
     grep -qi "$(sha256sum "${name}.AppImage" | cut -d' ' -f1)" "${name}-hashes.txt" && \
+    printf '\0\0\0' | dd of="${name}.AppImage" bs=1 seek=8 conv=notrunc status=none && \
     chmod +x "${name}.AppImage" && \
     "./${name}.AppImage" --appimage-extract >/dev/null && \
     mv squashfs-root /opt/sp && \
