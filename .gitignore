@@ -19,3 +19,6 @@
 /.kamal/secrets
 /.kamal/secrets.*
 !/.kamal/secrets.example
+
+# Keys and other settings of this machine: never in the repo.
+/.env*
