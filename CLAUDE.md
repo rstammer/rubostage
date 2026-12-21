@@ -247,6 +247,14 @@ zurück), `bin/docker-entrypoint` startet vor dem Server den Wächter.
   verwerfen ICE-Kandidaten auf `127.0.0.1`, `STREAM_HOSTS` muss eine Adresse
   sein, die der Browser wirklich erreicht; Server nur über `bin/rails server`
   starten (sonst kein `StepListener`).
+- **Kamal:** `config/deploy.example.yml` + `.kamal/secrets.example` sind die
+  Vorlage; die echten `config/deploy.yml` und `.kamal/secrets` sind
+  gitignored (Repo ist öffentlich: keine Server-Adresse, keine Secrets, auch
+  nicht hier). Registry `localhost:5555` (kein Konto), Build `amd64`.
+  `.kamal/hooks/pre-app-boot` stoppt den alten Container vor dem neuen, weil
+  8189, Sonic Pi und die SQLite-Datei nur einem gehören können.
+  `SONGS_ROOT=/rails/storage/songs`, sonst ist der Song-Ordner im Container
+  nicht beschreibbar.
 - **Noch offen:** KI im Container (`claude -p` fehlt dort),
   Latenzausgleich zwischen Lead-Sheet und Stream.
 

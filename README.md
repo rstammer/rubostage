@@ -231,6 +231,14 @@ There is one account and nobody can sign up: `bin/rails login:set` opens it,
 and sets a new password when the old one is forgotten. On a laptop the app
 asks for nothing; `LOGIN=1` or `LOGIN=0` says otherwise.
 
+To keep it on a server of your own, [Kamal](https://kamal-deploy.org) does
+the rest: `config/deploy.example.yml` and `.kamal/secrets.example` show how,
+with a certificate from the proxy and no registry account. Your own
+`config/deploy.yml` and `.kamal/secrets` stay out of the repo. A deploy stops
+the running container before it starts the new one (`.kamal/hooks/pre-app-boot`),
+because the sound's port, Sonic Pi and the database belong to one container
+at a time; the stage is dark for a few seconds.
+
 The AI is not in the container yet: `claude -p`
 needs a login, so wishes and arrangements only work once another LLM client
 is wired in (see [Bring your own LLM](#bring-your-own-llm)).
