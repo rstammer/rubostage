@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="de">
   <head>
-    <title><%= content_for(:title) || "rubostage" %></title>
+    <title><%= content_for(:title) || "robostage" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="application-name" content="rubostage">
+    <meta name="application-name" content="robostage">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
     <%= turbo_refreshes_with method: :morph, scroll: :preserve %>
@@ -19,7 +19,7 @@
     <header class="sticky top-0 z-40">
     <nav class="control-bar" aria-label="Kontrollleiste">
       <div class="flex items-stretch gap-x-6 pr-4 sm:pr-6">
-        <%= link_to "rubostage", root_path, class: "nameplate" %>
+        <%= link_to "robostage", root_path, class: "nameplate" %>
         <div class="min-w-0 flex-1 self-center py-2">
           <%= render "controls/panel", panel: ControlPanel.new %>
         </div>

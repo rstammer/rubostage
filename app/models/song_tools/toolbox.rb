@@ -17,7 +17,7 @@ class SongTools::Toolbox
   # Where `claude -p` finds the tools: this song's MCP endpoint in the
   # running app, which holds the playing state and the open pages' streams.
   def mcp
-    {name: "rubostage", url: "#{Rails.application.config.x.app_url}/songs/#{song.id}/mcp",
+    {name: "robostage", url: "#{Rails.application.config.x.app_url}/songs/#{song.id}/mcp",
      token: Rails.application.config.x.mcp_token, tools: tools.map(&:tool_name)}
   end
 end

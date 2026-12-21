@@ -1,11 +1,12 @@
 # Puts a song into the songs folder as <songs>/<song>/live.rb and NOTES.md, so
 # it plays with bin/play and lives on without the app. The folder is meant to
-# be a repo of its own; rubostage writes files and leaves git alone.
+# be a repo of its own; robostage writes files and leaves git alone.
 #
 # Both files carry a mark in their first line. A file with the mark came from
 # here and is overwritten by the next export; a file without it was written by
 # hand and is never touched. Taking the mark out is how a song leaves the
-# stage for good.
+# stage for good. The app was called rubostage once; what it exported under
+# that name is still its own.
 #
 # Each song keeps the name of its folder from its first export, so a new
 # title does not scatter its history, and two songs of the same title do not
@@ -13,8 +14,9 @@
 class SongExport
   class HandWritten < StandardError; end
 
-  MARK = "# Exported from rubostage."
-  MARK_MD = "<!-- Exported from rubostage."
+  MARK = "# Exported from robostage."
+  MARK_MD = "<!-- Exported from robostage."
+  MARKS = [MARK, MARK_MD, "# Exported from rubostage.", "<!-- Exported from rubostage."].freeze
   FILES = %w[live.rb NOTES.md].freeze
 
   def self.default_root
@@ -92,7 +94,7 @@ class SongExport
   end
 
   def hand_written?(file)
-    file.exist? && !file.read.start_with?(MARK, MARK_MD)
+    file.exist? && !file.read.start_with?(*MARKS)
   end
 
   # Without a song id the groove does not report to the stage, so it runs
@@ -132,7 +134,7 @@ class SongExport
       #{mark}
       # #{@sheet.title}
 
-      Cover von **#{@sheet.artist} — „#{@sheet.title}"**, aus rubostage übernommen.
+      Cover von **#{@sheet.artist} — „#{@sheet.title}"**, aus robostage übernommen.
 
       > Tonart, Tempo, Form und Akkorde hat die KI aus dem Gedächtnis geschrieben —
       > **ungeprüft**, nach Gehör gegenchecken. Der Songtext liegt bewusst nicht im Repo.
@@ -142,9 +144,9 @@ class SongExport
   # A song put in by hand is the writer's own only when it names no one
   # else: with an artist it is theirs, and only the sheet was written here.
   def written_by_hand
-    return "Eigener Song, in rubostage geschrieben." if @sheet.artist.blank?
+    return "Eigener Song, in robostage geschrieben." if @sheet.artist.blank?
 
-    "Song von **#{@sheet.artist}**. Akkorde und Arrangement sind in rubostage von Hand geschrieben. " \
+    "Song von **#{@sheet.artist}**. Akkorde und Arrangement sind in robostage von Hand geschrieben. " \
       "Der Songtext liegt bewusst nicht im Repo."
   end
 

@@ -26,11 +26,11 @@ RSpec.describe ClaudeCli do
 
   it "offers the tools of an MCP server, and only those" do
     cli = described_class.new(runner: runner_returning({result: "ok", is_error: false}.to_json))
-    cli.call("Hi", mcp: {name: "rubostage", url: "http://127.0.0.1:3000/songs/1/mcp", token: "secret", tools: %w[get_song edit_band]})
+    cli.call("Hi", mcp: {name: "robostage", url: "http://127.0.0.1:3000/songs/1/mcp", token: "secret", tools: %w[get_song edit_band]})
     config = JSON.parse(@command[@command.index("--mcp-config") + 1])
-    expect(config.dig("mcpServers", "rubostage")).to include("type" => "http", "url" => "http://127.0.0.1:3000/songs/1/mcp")
-    expect(config.dig("mcpServers", "rubostage", "headers", "Authorization")).to eq("Bearer secret")
-    expect(@command).to include("--strict-mcp-config", "--allowedTools", "mcp__rubostage__get_song,mcp__rubostage__edit_band")
+    expect(config.dig("mcpServers", "robostage")).to include("type" => "http", "url" => "http://127.0.0.1:3000/songs/1/mcp")
+    expect(config.dig("mcpServers", "robostage", "headers", "Authorization")).to eq("Bearer secret")
+    expect(@command).to include("--strict-mcp-config", "--allowedTools", "mcp__robostage__get_song,mcp__robostage__edit_band")
   end
 
   describe "streaming" do
@@ -69,11 +69,11 @@ RSpec.describe ClaudeCli do
 
     it "tells which tool Claude reaches for, by the tool's own name" do
       cli = described_class.new(streamer: streamer(
-        event("stream_event", event: {type: "content_block_start", content_block: {type: "tool_use", name: "mcp__rubostage__edit_band"}}),
+        event("stream_event", event: {type: "content_block_start", content_block: {type: "tool_use", name: "mcp__robostage__edit_band"}}),
         event("result", subtype: "success", is_error: false, result: "ok")
       ))
       tools = []
-      cli.call("Hi", mcp: {name: "rubostage", url: "u", token: "t", tools: ["edit_band"]}, on_tool: ->(name) { tools << name }) { nil }
+      cli.call("Hi", mcp: {name: "robostage", url: "u", token: "t", tools: ["edit_band"]}, on_tool: ->(name) { tools << name }) { nil }
       expect(tools).to eq(["edit_band"])
     end
 

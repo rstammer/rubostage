@@ -9,7 +9,7 @@ RSpec.describe SongTools::Mcp do
   it "introduces itself as a server with tools" do
     result = rpc("initialize", {"protocolVersion" => "2025-06-18"})[:result]
     expect(result).to include(protocolVersion: "2025-06-18", capabilities: {tools: {}})
-    expect(result[:serverInfo][:name]).to eq("rubostage")
+    expect(result[:serverInfo][:name]).to eq("robostage")
   end
 
   it "lists the song tools with their schemas" do

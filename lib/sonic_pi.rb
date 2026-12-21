@@ -81,7 +81,7 @@ class SonicPi
   def run(code)
     return send_osc("/run-code", code) if code.bytesize <= INLINE_LIMIT
 
-    path = File.join(Dir.tmpdir, "rubostage-#{Digest::SHA256.hexdigest(code)[0, 16]}.rb")
+    path = File.join(Dir.tmpdir, "robostage-#{Digest::SHA256.hexdigest(code)[0, 16]}.rb")
     File.write(path, code)
     send_osc("/run-code", "run_file #{path.inspect}")
   end

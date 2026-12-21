@@ -13,7 +13,7 @@ class Setting < ApplicationRecord
   def self.songs_root=(path)
     dir = expand(path)
     raise Invalid, "Den Ordner #{dir} gibt es nicht." unless dir.directory?
-    raise Invalid, "In #{dir} kann rubostage nicht schreiben." unless dir.writable?
+    raise Invalid, "In #{dir} kann robostage nicht schreiben." unless dir.writable?
 
     find_or_initialize_by(key: "songs_root").update!(value: dir.to_s)
   end

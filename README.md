@@ -1,25 +1,25 @@
 <p align="center">
-  <img src="app/assets/images/logo.svg" alt="rubostage logo: an electric guitar whose body is a cut ruby" width="360">
+  <img src="app/assets/images/logo.svg" alt="robostage logo: an electric guitar whose body is a cut ruby" width="360">
 </p>
 
-<h1 align="center">rubostage</h1>
+<h1 align="center">robostage</h1>
 
 <p align="center">
   <strong>Name a song. Get a band.</strong><br>
-  A play-along machine for busking: someone shouts a request, rubostage writes the chart,<br>
+  A play-along machine for busking: someone shouts a request, robostage writes the chart,<br>
   Sonic Pi plays drums, bass and keys, and you sing and play guitar on top.<br>
   Or write your own song and let it build the band around it.
 </p>
 
 <p align="center">
-  <img src="docs/song-light.jpg" alt="A song playing in rubostage: the repertoire on the left, the current chord big on a red block with how to finger it, the transport buttons and the form as coloured keys below, the chat with Claude on the right" width="820">
+  <img src="docs/song-light.jpg" alt="A song playing in robostage: the repertoire on the left, the current chord big on a red block with how to finger it, the transport buttons and the form as coloured keys below, the chat with Claude on the right" width="820">
 </p>
 
 ---
 
 ## Why
 
-Busking means taking requests you never rehearsed. rubostage turns
+Busking means taking requests you never rehearsed. robostage turns
 *"Do you know Seven Nation Army?"* into a backing band within seconds:
 the chart comes from an AI, the music comes from [Sonic Pi](https://sonic-pi.net),
 and the lead sheet follows along chord by chord, so your hands can stay on the
@@ -70,7 +70,7 @@ below, wished for or written by hand. *+ Neuer Song* opens an empty editor.
   <img src="docs/repertoire.jpg" alt="The repertoire: the wish field as a red block on top, then the list of songs with key, tempo and an edit button, own songs among the covers" width="820">
 </p>
 
-The editor is the heart of rubostage. A song is a skeleton (key, tempo, bar
+The editor is the heart of robostage. A song is a skeleton (key, tempo, bar
 length, sections, chords, form) plus, optionally, an arrangement. Whether the
 AI wrote the skeleton or you did makes no difference from there on.
 
@@ -91,7 +91,7 @@ fours, so a slow song can change chords often without sounding rushed.
 
 ## The look
 
-rubostage is flat and square: white, black and one red, no rounded corners,
+robostage is flat and square: white, black and one red, no rounded corners,
 no shadows. Red always means *now* or *go*: the chord that sounds, the part
 that plays, the button that starts. The other colours belong to the parts of
 a song, one each, like bricks. The switch on the right of the top bar flips
@@ -144,7 +144,7 @@ flowchart LR
    sounds from a fixed list, patterns a bar long (16 steps, 12 in 3/4), drum
    grooves (`rock`, `halftime`, `shuffle`, `funk`, `four_floor`, `punk`,
    `ballad`; in 3/4 `waltz`, `ballad`, `rock`, `shuffle`),
-   guitar styles and energy 1–3 per part. rubostage writes the code itself, so
+   guitar styles and energy 1–3 per part. robostage writes the code itself, so
    the AI cannot break the music.
 4. Sonic Pi sends every chord step over OSC to UDP port 4570. **`StepListener`**
    runs inside the Rails server and pushes it to the page via Turbo Streams.
@@ -179,7 +179,7 @@ SheetWriter.new(client: RubyLLMClient.new)
 ArrangementWriter.new(client: RubyLLMClient.new)
 ```
 
-Swap the default in those two places and rubostage talks to whichever provider
+Swap the default in those two places and robostage talks to whichever provider
 RubyLLM is configured for: Anthropic, OpenAI, Gemini, or a local model via
 Ollama.
 
@@ -193,8 +193,8 @@ Ollama.
 ## Getting started
 
 ```bash
-git clone git@github.com:rstammer/rubostage.git
-cd rubostage
+git clone git@github.com:rstammer/robostage.git
+cd robostage
 bin/setup --skip-server
 tail -f /dev/null | PORT=4567 bin/dev
 ```
@@ -207,18 +207,18 @@ is not running yet.
 
 ## On a server, in a container
 
-rubostage also runs where there is no Sonic Pi app and no loudspeaker. The
+robostage also runs where there is no Sonic Pi app and no loudspeaker. The
 `Dockerfile` puts the app and Sonic Pi into one container:
 `bin/sonic-pi-headless` keeps Sonic Pi running without its GUI, on a sound
 card in software, and streams what it plays to the browser over WebRTC. A
 *Ton* switch in the top bar turns the sound on.
 
 ```bash
-docker build -t rubostage .
+docker build -t robostage .
 docker run --rm --shm-size=1g -p 3000:3000 -p 8889:8889 -p 8189:8189 \
   -e SECRET_KEY_BASE=$(openssl rand -hex 64) -e DISABLE_SSL=1 \
   -e STREAM_HOSTS=192.168.0.10 \
-  -v rubostage_storage:/rails/storage rubostage
+  -v robostage_storage:/rails/storage robostage
 ```
 
 `STREAM_HOSTS` is an address your browser reaches the machine at; `127.0.0.1`
@@ -283,7 +283,7 @@ section ends. Where the bass plays a riff, the arranged bass line rests.
 Choose a folder under **Einstellungen** in the control bar. Every song lands
 there as `<folder>/<song>/live.rb` and `NOTES.md`, rewritten whenever the song
 is saved, arranged or rebuilt; deleting a song takes its files away again. The
-`live.rb` plays on its own, without the app. rubostage never touches git:
+`live.rb` plays on its own, without the app. robostage never touches git:
 make the folder a repository and version it yourself.
 
 Until a folder is chosen, songs land in `SONGS_ROOT` if set, else in
@@ -324,7 +324,7 @@ bin/play --record examples/starlight/live.rb -o take.wav -t 30
 
 [`examples/starlight/`](examples/starlight) is the hand-written play-along the
 generated grooves are modelled on. Next to it lie three songs exported from
-rubostage, each with its `live.rb` and `NOTES.md`:
+robostage, each with its `live.rb` and `NOTES.md`:
 
 - [`traveller/`](examples/traveller): an own song, written in the editor, in 2/4
 - [`something_in_the_way/`](examples/something_in_the_way): Nirvana, wished for and arranged by the AI
@@ -336,7 +336,7 @@ bin/play examples/crawling/live.rb
 
 ## Sonic Pi, the hard way
 
-rubostage talks OSC to Sonic Pi directly, with no gem in between. A few things
+robostage talks OSC to Sonic Pi directly, with no gem in between. A few things
 learned along the way:
 
 - **Port and token change on every Sonic Pi restart.** Sonic Pi 5 no longer logs
@@ -369,7 +369,7 @@ The screenshots in `docs/` show the songs of
 
 ## Origin
 
-rubostage grew out of [blackminded](https://github.com/rstammer/blackminded)
+robostage grew out of [blackminded](https://github.com/rstammer/blackminded)
 (then called mcblinded), which keeps the songs of the band blackminded in
 digital form, where it started as `stage/`. It now stands on its own and works
 for any band, or for one person with a guitar on a street corner.

@@ -1,7 +1,7 @@
-<!-- Exported from rubostage. The next export overwrites this file; to work on it by hand, take this line out first. -->
+<!-- Exported from robostage. The next export overwrites this file; to work on it by hand, take this line out first. -->
 # Traveller
 
-Eigener Song, in rubostage geschrieben.
+Eigener Song, in robostage geschrieben.
 
 ## Eckdaten
 

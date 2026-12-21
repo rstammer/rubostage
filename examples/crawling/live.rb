@@ -1,4 +1,4 @@
-# Exported from rubostage. The next export overwrites this file;
+# Exported from robostage. The next export overwrites this file;
 # to work on it by hand, take this line out first.
 #
 #   bin/play examples/crawling/live.rb
@@ -17,7 +17,7 @@
 
 # Crawling — Linkin Park
 #
-# Arranged from rubostage. Key C#m, 105 BPM.
+# Arranged from robostage. Key C#m, 105 BPM.
 # Form: Intro – Verse – Pre-Chorus – Chorus – Verse – Pre-Chorus – Chorus – Bridge – Chorus – Outro.
 #
 # use_bpm sits above the live_loops: it is thread-local, and loops inherit

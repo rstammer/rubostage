@@ -27,7 +27,7 @@ class SongTools::Mcp
 
   def initialize_result(params)
     {protocolVersion: params["protocolVersion"].presence || PROTOCOL_VERSION,
-     capabilities: {tools: {}}, serverInfo: {name: "rubostage", version: "1"}}
+     capabilities: {tools: {}}, serverInfo: {name: "robostage", version: "1"}}
   end
 
   def describe(tool)

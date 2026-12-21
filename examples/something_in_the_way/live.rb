@@ -1,4 +1,4 @@
-# Exported from rubostage. The next export overwrites this file;
+# Exported from robostage. The next export overwrites this file;
 # to work on it by hand, take this line out first.
 #
 #   bin/play examples/something_in_the_way/live.rb
@@ -17,7 +17,7 @@
 
 # Something in the Way — Nirvana
 #
-# Arranged from rubostage. Key F#m, 105 BPM.
+# Arranged from robostage. Key F#m, 105 BPM.
 # Form: Intro – Verse – Chorus – Verse – Chorus – Verse – Chorus – Chorus – Outro.
 #
 # use_bpm sits above the live_loops: it is thread-local, and loops inherit

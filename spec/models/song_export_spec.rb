@@ -106,6 +106,22 @@ RSpec.describe SongExport do
     expect(dir.join("NOTES.md")).not_to exist
   end
 
+  it "says where the file comes from, under the name the app has today" do
+    export.call
+    expect(dir.join("live.rb").read).to start_with("# Exported from robostage.")
+    expect(dir.join("NOTES.md").read).to start_with("<!-- Exported from robostage.")
+  end
+
+  it "still overwrites what it exported when it was called rubostage" do
+    song.update!(folder: "starlight")
+    dir.mkpath
+    dir.join("live.rb").write("# Exported from rubostage. The next export overwrites this file;\nplay 60\n")
+    dir.join("NOTES.md").write("<!-- Exported from rubostage. The next export overwrites this file. -->\n# Old\n")
+    export.call
+    expect(dir.join("live.rb").read).to include("live_loop :conductor")
+    expect(dir.join("NOTES.md").read).to include("Starlight")
+  end
+
   describe "the song's folder" do
     it "is named after the title on first export and kept" do
       export.call

@@ -1,4 +1,4 @@
-# rubostage
+# robostage
 
 Wunschsong rein, Play-Along raus. Robin steht auf der Straße, jemand wünscht
 sich einen Song, die App macht daraus sofort eine Begleitung in Sonic Pi —
@@ -6,9 +6,13 @@ sich einen Song, die App macht daraus sofort eine Begleitung in Sonic Pi —
 keine Original-Songtexte.
 
 Entstanden als `stage/` im Band-Repo `mcblinded` (heute `blackminded`), 2026-10-20 in ein eigenes
-Repo gezogen (Historie mitgenommen). rubostage ist **bandunabhängig**: Was für
+Repo gezogen (Historie mitgenommen). robostage ist **bandunabhängig**: Was für
 blackminded-spezifisch ist, gehört ins Band-Repo `blackminded`, nicht hierher.
 Die einzige Brücke ist der Song-Ordner (Einstellungen).
+
+Hieß bis 2026-12-21 **rubostage**. Der alte Name lebt nur noch in
+`SongExport::MARKS`: Dateien mit der alten Export-Markierung gelten weiter als
+eigene und werden überschrieben.
 
 ## Ablauf
 
@@ -124,7 +128,7 @@ RubyLLM nur einen Adapter kostet:
   und alle danach zurück. Assoziation heißt `changes_made` (`changes` ist AR).
 - `SongChat` → `client.call(prompt, toolbox:)`. Heute
   `SongTools::ClaudeCliClient` (`claude -p --mcp-config … --strict-mcp-config
-  --allowedTools mcp__rubostage__*`, Subscription). **Wechselstelle:** ein
+  --allowedTools mcp__robostage__*`, Subscription). **Wechselstelle:** ein
   `RubyLlmClient`, der je Tool ein `RubyLLM::Tool` baut und `toolbox.run` ruft.
 - **Streaming:** `client.call(prompt, toolbox:, on_tool:) { |text| … }` — Block
   für Textstücke, `on_tool` für Werkzeug-Namen (wie RubyLLMs Block und
@@ -156,7 +160,7 @@ Stripes, ein Schuss Lego. Muss funktional bleiben und darf nicht trashig wirken.
 - **Steine:** Jeder Songteil hat eine feste Farbe (`brick_class`, `.brick-1…4`,
   `.brick-0` = Tinte), im Ablauf, über seinem Akkordblock (`.part-tag`) und im
   Editor (`form_order#paint`). Gelb (`--latched`) = eingerastet (Endlos).
-- **Leiste oben:** weiß mit Linie, „rubostage“ als roter Block in der Ecke.
+- **Leiste oben:** weiß mit Linie, „robostage“ als roter Block in der Ecke.
   Lämpchen (`.lamp`) sind gefüllte Quadrate, grau = aus, rot = an, damit sie
   nicht wie Checkboxen aussehen.
 - **Der linke Bereich scrollt nicht, er blättert** (`pages`-Controller,

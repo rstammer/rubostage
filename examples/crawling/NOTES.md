@@ -1,7 +1,7 @@
-<!-- Exported from rubostage. The next export overwrites this file; to work on it by hand, take this line out first. -->
+<!-- Exported from robostage. The next export overwrites this file; to work on it by hand, take this line out first. -->
 # Crawling
 
-Cover von **Linkin Park — „Crawling"**, aus rubostage übernommen.
+Cover von **Linkin Park — „Crawling"**, aus robostage übernommen.
 
 > Tonart, Tempo, Form und Akkorde hat die KI aus dem Gedächtnis geschrieben —
 > **ungeprüft**, nach Gehör gegenchecken. Der Songtext liegt bewusst nicht im Repo.
