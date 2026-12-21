@@ -39,7 +39,7 @@ class SongChat
 
   SPEAKERS = {"user" => "Busker", "assistant" => "You"}.freeze
 
-  def initialize(song, client: SongTools::ClaudeCliClient.new)
+  def initialize(song, client: Ai.chat)
     @song = song
     @client = client
   end

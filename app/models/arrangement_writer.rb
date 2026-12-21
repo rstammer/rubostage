@@ -72,7 +72,7 @@ class ArrangementWriter
     %<wish>s
   TEXT
 
-  def initialize(client: ClaudeCli.new)
+  def initialize(client: Ai.writer)
     @client = client
   end
 

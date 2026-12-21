@@ -21,7 +21,7 @@ Teile, Akkorde, Ablauf) plus optional Arrangement. Das Gerüst kommt entweder
 von der KI (Wunsch, `origin: "wish"`) oder aus dem leeren Editor
 (`origin: "manual"`, `/songs/new`). Startseite = Repertoire.
 
-1. Wunsch → `claude -p` → `SongSheet` (Tonart, Tempo, Form, Akkorde) → `Groove`
+1. Wunsch → Claude (`Ai.writer`) → `SongSheet` (Tonart, Tempo, Form, Akkorde) → `Groove`
    spielt sofort in Sonic Pi.
 2. `ArrangeSongJob` holt ein JSON-Arrangement (Klänge aus fester Liste,
    16-Step-Patterns, Energie 1–3 je Teil, Drum-Groove, Gitarrenspielweise) und
@@ -126,10 +126,11 @@ RubyLLM nur einen Adapter kostet:
 - `SongChange.record(song, summary) { … }` — Schnappschuss vorher, Code neu
   bauen, `LiveSwap` (gemeinsam mit dem Editor). `undo!` nimmt die Änderung
   und alle danach zurück. Assoziation heißt `changes_made` (`changes` ist AR).
-- `SongChat` → `client.call(prompt, toolbox:)`. Heute
-  `SongTools::ClaudeCliClient` (`claude -p --mcp-config … --strict-mcp-config
-  --allowedTools mcp__robostage__*`, Subscription). **Wechselstelle:** ein
-  `RubyLlmClient`, der je Tool ein `RubyLLM::Tool` baut und `toolbox.run` ruft.
+- `SongChat` → `client.call(prompt, toolbox:)`. Zwei Clients, `Ai.chat`
+  wählt: `SongTools::ClaudeCliClient` (`claude -p --mcp-config …
+  --strict-mcp-config --allowedTools mcp__robostage__*`, Subscription) und
+  `SongTools::RubyLlmClient`, der je Tool ein `RubyLLM::Tool` baut und
+  `toolbox.run` im selben Prozess ruft (kein MCP nötig).
 - **Streaming:** `client.call(prompt, toolbox:, on_tool:) { |text| … }` — Block
   für Textstücke, `on_tool` für Werkzeug-Namen (wie RubyLLMs Block und
   `on_tool_call`). `ClaudeCli` nutzt dafür `stream-json --include-partial-
@@ -145,8 +146,15 @@ RubyLLM nur einen Adapter kostet:
 gebaut wurde (4-Takt-Sektionen, `get[:section]`, `:clock` zuletzt definieren).
 Kam am 2026-10-20 aus mcblinded herüber, weil es ein Muse-Cover ist.
 
-**Die KI-Anbindung über `claude -p` ist vorläufig** (`ClaudeCli`) — austauschbar
-halten. **Offline-fähig bleiben:** alles schon Erzeugte spielt ohne Netz.
+**Zwei Wege zur KI** (`Ai`, `config/initializers/ai.rb`): ohne
+`ANTHROPIC_API_KEY` das lokale `claude -p` (`ClaudeCli`, Robins Subscription),
+mit Key die Anthropic-API über RubyLLM (`ClaudeApi`, Modell aus `AI_MODEL`,
+Standard `claude-opus-5-5`, immer gestreamt, Key per `RubyLLM.context` statt
+global). Beide scheitern mit `Ai::Failed`. `bin/dev` (foreman) liest `.env`:
+**steht der Key dort, fragt auch der Laptop die API und nicht mehr die
+Subscription.** Specs sprechen nie mit der API (WebMock,
+`spec/support/claude_api_answers.rb`). **Offline-fähig bleiben:** alles
+schon Erzeugte spielt ohne Netz.
 
 ## Design
 
@@ -266,8 +274,10 @@ zurück), `bin/docker-entrypoint` startet vor dem Server den Wächter.
   8189, Sonic Pi und die SQLite-Datei nur einem gehören können.
   `SONGS_ROOT=/rails/storage/songs`, sonst ist der Song-Ordner im Container
   nicht beschreibbar.
-- **Noch offen:** KI im Container (`claude -p` fehlt dort),
-  Latenzausgleich zwischen Lead-Sheet und Stream.
+- **KI im Container:** nur über die API, Secret `ANTHROPIC_API_KEY` in
+  `.kamal/secrets` und `config/deploy.yml`; ohne Key bleiben Wunsch,
+  Arrangieren und Chat stumm.
+- **Noch offen:** Latenzausgleich zwischen Lead-Sheet und Stream.
 
 ## Fallen in der App
 

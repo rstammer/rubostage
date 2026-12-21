@@ -42,6 +42,11 @@ group :development, :test do
   gem "factory_bot_rails"
 end
 
+group :test do
+  # No spec talks to the Anthropic API: its answers are canned.
+  gem "webmock"
+end
+
 group :development do
   # Use console on exceptions pages [https://github.com/rails/web-console]
   gem "web-console"
@@ -51,3 +56,6 @@ gem "redcarpet", "~> 3.6"
 
 # The login, where the stage stands on a server.
 gem "devise"
+
+# Claude over the Anthropic API, where a key is set; `claude -p` otherwise.
+gem "ruby_llm"

@@ -125,10 +125,10 @@ does not scroll: both are dealt out over pages that fit its height.
 
 ```mermaid
 flowchart LR
-  wish["Wish<br/><i>Starlight by Muse</i>"] --> sheet["SheetWriter<br/>claude -p"]
+  wish["Wish<br/><i>Starlight by Muse</i>"] --> sheet["SheetWriter<br/>Claude"]
   sheet -->|key, tempo, form, chords| groove["Groove<br/>Sonic Pi code"]
   groove --> sonic["Sonic Pi"]
-  sheet --> arrange["ArrangementWriter<br/>claude -p"]
+  sheet --> arrange["ArrangementWriter<br/>Claude"]
   arrange -->|JSON arrangement| voices["new voices"]
   voices -->|swapped in at the<br/>next section| sonic
   sonic -->|OSC: chord step| listener["StepListener"]
@@ -153,42 +153,29 @@ flowchart LR
 
 ### Bring your own LLM
 
-Out of the box the AI is reached through the local `claude` CLI (`claude -p`),
-so no API key is needed. That is a convenience, not a dependency: the writers
-only need an object that answers `#call(prompt)` with text. `ClaudeCli` is
-nothing more than that, and any LLM call can take its place, for example through
-[RubyLLM](https://rubyllm.com):
+There are two ways to the AI, and the app picks by itself:
 
-```ruby
-# app/models/ruby_llm_client.rb
-class RubyLLMClient
-  def initialize(model: "claude-sonnet-5-5")
-    @model = model
-  end
+- **No key:** the local `claude` CLI (`claude -p`), on your own Claude
+  subscription. Nothing to set up beyond being logged in.
+- **With `ANTHROPIC_API_KEY` set:** Claude over the Anthropic API, through
+  [RubyLLM](https://rubyllm.com). This is the way for a stage on a server, and
+  for a laptop without Claude Code: put the key into a `.env` beside the app
+  (it is not in the repo), `bin/dev` reads it. `AI_MODEL` names the model,
+  `claude-opus-5-5` by default.
 
-  def call(prompt)
-    RubyLLM.chat(model: @model).ask(prompt).content
-  end
-end
-```
-
-Both writers take the client as an argument:
-
-```ruby
-SheetWriter.new(client: RubyLLMClient.new)
-ArrangementWriter.new(client: RubyLLMClient.new)
-```
-
-Swap the default in those two places and robostage talks to whichever provider
-RubyLLM is configured for: Anthropic, OpenAI, Gemini, or a local model via
-Ollama.
+Both are small: the writers need an object that answers `#call(prompt)` with
+text (`ClaudeCli`, `ClaudeApi`), the chat one that also takes the song tools
+(`SongTools::ClaudeCliClient`, `SongTools::RubyLlmClient`). `Ai` hands out the
+right pair. `ClaudeApi` asks Anthropic; since it goes through RubyLLM, another
+provider (OpenAI, Gemini, a local model via Ollama) is a change in that one
+class.
 
 ## Requirements
 
 - macOS (Sonic Pi is started with `open -a`, fonts are macOS system fonts), or Docker (see [On a server, in a container](#on-a-server-in-a-container))
 - Ruby 4.0.10 and SQLite
 - [Sonic Pi 5](https://sonic-pi.net): `brew install --cask sonic-pi`
-- [Claude Code](https://claude.com/claude-code), logged in, for `claude -p`, or any other LLM (see [Bring your own LLM](#bring-your-own-llm))
+- [Claude Code](https://claude.com/claude-code), logged in, for `claude -p`, or a key for the Anthropic API (see [Bring your own LLM](#bring-your-own-llm))
 
 ## Getting started
 
@@ -239,9 +226,10 @@ the running container before it starts the new one (`.kamal/hooks/pre-app-boot`)
 because the sound's port, Sonic Pi and the database belong to one container
 at a time; the stage is dark for a few seconds.
 
-The AI is not in the container yet: `claude -p`
-needs a login, so wishes and arrangements only work once another LLM client
-is wired in (see [Bring your own LLM](#bring-your-own-llm)).
+The AI on a server needs a key for the Anthropic API, as the secret
+`ANTHROPIC_API_KEY` (see [Bring your own LLM](#bring-your-own-llm)): there is
+no Claude Code in the container. Without the key the stage plays and edits,
+but wishes, arrangements and the chat stay unanswered.
 
 ## Keyboard
 

@@ -14,7 +14,7 @@ class GenerateSongJob < ApplicationJob
     song.rebuild_code!
     play(song)
     ArrangeSongJob.perform_later(song)
-  rescue SongSheet::Invalid, ClaudeCli::Failed => e
+  rescue SongSheet::Invalid, Ai::Failed => e
     song.update!(status: "failed", error: e.message)
   end
 

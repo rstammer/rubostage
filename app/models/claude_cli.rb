@@ -3,7 +3,7 @@ require "open3"
 # Asks the local Claude Code with the local user's login: no API key, but slower. A
 # stopgap — anything that answers #call(prompt) with text can take its place.
 class ClaudeCli
-  class Failed < StandardError; end
+  class Failed < Ai::Failed; end
 
   DEFAULT_RUNNER = lambda do |*command|
     out, err, status = Open3.capture3(*command)

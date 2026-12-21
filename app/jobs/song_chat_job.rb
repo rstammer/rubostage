@@ -7,7 +7,7 @@ class SongChatJob < ApplicationJob
     answer = SongChat.new(song).call(on_tool: ->(name) { draft.working(name) }) { |piece| draft.write(piece) }
     draft.remove
     song.messages.create!(role: "assistant", body: answer)
-  rescue ClaudeCli::Failed => e
+  rescue Ai::Failed => e
     Rails.logger.warn("Chat about song #{song.id} failed: #{e.message}")
     draft&.remove
     song.messages.create!(role: "assistant", body: "Gerade keine Antwort von Claude. Noch mal fragen?")

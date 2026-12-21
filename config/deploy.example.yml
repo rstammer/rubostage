@@ -41,6 +41,9 @@ deploy_timeout: 90
 env:
   secret:
     - SECRET_KEY_BASE
+    # For the AI: wishes, arrangements and the chat. Without it the stage
+    # plays and edits, but nobody answers.
+    - ANTHROPIC_API_KEY
   clear:
     # An address browsers reach the server at, for the stream.
     STREAM_HOSTS: 192.0.2.10

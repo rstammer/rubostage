@@ -33,7 +33,7 @@ class SheetWriter
     - If the wish is ambiguous, pick the best-known song that fits.
   TEXT
 
-  def initialize(client: ClaudeCli.new)
+  def initialize(client: Ai.writer)
     @client = client
   end
 

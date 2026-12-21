@@ -20,7 +20,7 @@ class ArrangeSongJob < ApplicationJob
       song.rebuild_code!
       upgrade(song) if NowPlaying.current_song_id == song.id
     end
-  rescue Arrangement::Invalid, ClaudeCli::Failed => e
+  rescue Arrangement::Invalid, Ai::Failed => e
     Rails.logger.warn("Arrangement for song #{song.id} failed: #{e.message}")
     song.update!(arrangement_status: song.arrangement.present? ? "ready" : "failed")
     song.messages.create!(role: "assistant", body: "Neu arrangieren hat nicht geklappt, das alte Arrangement bleibt.") if summary
