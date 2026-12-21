@@ -10,6 +10,14 @@ class ApplicationController < ActionController::Base
 
   helper_method :sidebar_song, :sidebar_state, :sidebar_tab
 
+  # After a change the answer is "see other", so whoever follows it asks
+  # with a GET. A plain redirect lets a client repeat its DELETE at the
+  # place it is sent to.
+  def redirect_to(options = {}, response_options = {})
+    response_options = {status: :see_other}.merge(response_options) unless request.get? || request.head?
+    super
+  end
+
   private
 
   def after_sign_out_path_for(_scope) = new_user_session_path
