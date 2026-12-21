@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <%= render "layouts/head" %>
+  </head>
+
+  <%# The stage from outside. The bar is the stage's own, with the two ways
+      on from here in place of its lamps. %>
+  <body class="min-h-screen" data-controller="theme">
+    <header class="sticky top-0 z-40">
+      <nav class="control-bar" aria-label="robostage">
+        <div class="flex items-stretch justify-between gap-x-6 pr-4 sm:pr-6">
+          <div class="flex items-stretch gap-x-5">
+            <%= link_to "robostage", root_path, class: "nameplate" %>
+            <p class="silk hidden items-center gap-2 sm:flex"><%= render "welcome/made_for" %></p>
+          </div>
+          <div class="flex items-center gap-3 py-2">
+            <a href="https://github.com/rstammer/robostage" class="panel-button">GitHub</a>
+            <%= link_to "Anmelden", new_user_session_path, class: "panel-button" %>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <%= yield %>
+    </main>
+
+    <footer class="border-t-2 border-ink">
+      <div class="door flex flex-wrap items-baseline justify-between gap-x-10 gap-y-2 py-8 text-muted">
+        <div>
+          <p class="flex items-center gap-2 font-display text-3xl text-ink"><%= render "welcome/made_for" %></p>
+          <p class="mt-1">robostage ist freie Software unter der MIT-Lizenz.</p>
+        </div>
+        <p class="flex flex-wrap gap-x-6">
+          <a href="https://github.com/rstammer/robostage" class="door-link">Quelltext</a>
+          <a href="https://sonic-pi.net" class="door-link">Sonic Pi</a>
+          <%= link_to "Anmelden", new_user_session_path, class: "door-link" %>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/song-light.jpg" alt="A song playing in robostage: the repertoire on the left, the current chord big on a red block with how to finger it, the transport buttons and the form as coloured keys below, the chat with Claude on the right" width="820">
+  <img src="app/assets/images/stage-light.jpg" alt="A song playing in robostage: the repertoire on the left, the current chord big on a red block with how to finger it, the transport buttons and the form as coloured keys below, the chat with Claude on the right" width="820">
 </p>
 
 ---
@@ -98,7 +98,7 @@ a song, one each, like bricks. The switch on the right of the top bar flips
 between light and dark.
 
 <p align="center">
-  <img src="docs/song-dark.jpg" alt="The same song playing, in the dark theme" width="820">
+  <img src="app/assets/images/stage-dark.jpg" alt="The same song playing, in the dark theme" width="820">
 </p>
 
 ## The control bar
@@ -381,7 +381,7 @@ Specs cover everything that is plain Ruby: lead sheets, arrangements, grooves,
 tabs, the editor, export, the OSC client. Sound is checked by ear, and by
 recording takes with `bin/play --record`.
 
-The screenshots in `docs/` show the songs of
+The screenshots show the songs of
 [this repertoire](https://github.com/rstammer/songs); no lyrics are in them.
 
 ## Origin

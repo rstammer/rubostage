@@ -1,6 +1,11 @@
 Rails.application.routes.draw do
   get "up" => "rails/health#show", :as => :rails_health_check
 
+  # A stage on a server greets a stranger at the door; the player, and
+  # anyone on a laptop, walks straight in.
+  constraints ->(request) { Rails.configuration.x.login && !request.env["warden"].authenticated?(:user) } do
+    root "welcome#show", as: :front_door
+  end
   root "songs#index"
 
   # One account, set on the server: nobody signs up or asks for a new password.

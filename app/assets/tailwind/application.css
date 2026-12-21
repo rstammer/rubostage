@@ -6,8 +6,25 @@
   part of a song gets one, in the form and over its chart, so the form reads
   by colour. DIN Condensed sets titles and chords, DIN Alternate the text.
   Both are system fonts on purpose: the stage runs offline on the street, so
-  nothing is loaded from the web.
+  nothing is loaded from the web. Where a device has neither, Barlow stands
+  in, from the app's own files.
 */
+
+@font-face {
+  font-family: "Barlow Condensed";
+  font-weight: 700;
+  font-display: swap;
+  src: url("BarlowCondensed-Bold.woff2") format("woff2");
+}
+
+/* The semibold, set where the bold is asked for: DIN Alternate's bold is a
+   light one, and Barlow's own would be too loud beside it. */
+@font-face {
+  font-family: "Barlow";
+  font-weight: 700;
+  font-display: swap;
+  src: url("Barlow-SemiBold.woff2") format("woff2");
+}
 
 :root {
   --paper: #fff;
@@ -44,8 +61,8 @@
   --color-accent-ink: var(--accent-ink);
   --color-grille-ink: var(--accent-ink);
   --color-plate-ink: var(--ink);
-  --font-sans: "DIN Alternate", "Avenir Next", sans-serif;
-  --font-display: "DIN Condensed", "Avenir Next Condensed", sans-serif;
+  --font-sans: "DIN Alternate", "Barlow", "Avenir Next", sans-serif;
+  --font-display: "DIN Condensed", "Barlow Condensed", "Avenir Next Condensed", sans-serif;
 }
 
 @layer base {
@@ -695,6 +712,127 @@
   .brick-0 {
     color: var(--paper);
     background: var(--ink);
+  }
+
+  /* The front door of a stage on a server. One measure for the whole page,
+     the red block included, so everything stands on the same left edge. */
+  .door {
+    width: 100%;
+    max-width: 82rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 5vw, 4rem);
+  }
+
+  .door-title {
+    font-size: clamp(3rem, 8.5vw, 7.5rem);
+    line-height: 0.9;
+  }
+
+  /* The chords of a part in a row, as large as the page is wide, each with
+     its fingering under it. Measured against the row itself, so four of them
+     fit on a phone as well as on a wide screen. */
+  .door-charts {
+    container-type: inline-size;
+  }
+
+  .door-chart {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    /* The first chord stands on the page's left edge; its field reaches out. */
+    margin-inline: -2cqw;
+  }
+
+  .door-cell {
+    padding: 2.4cqw 2cqw 2cqw;
+  }
+
+  /* The chord that sounds: the red field turned inside out. */
+  .door-cell-now {
+    color: var(--accent);
+    background: var(--accent-ink);
+  }
+
+  .door-chord {
+    font-family: var(--font-display);
+    font-size: 18cqw;
+    line-height: 0.82;
+    /* DIN Condensed sits high in its line. */
+    padding-top: 0.1em;
+    white-space: nowrap;
+  }
+
+  /* Where the browser can cut a line down to its capitals, the room around
+     a chord is the same in DIN and in Barlow. */
+  @supports (text-box-trim: trim-both) {
+    .door-chord {
+      line-height: 1;
+      padding-top: 0;
+      text-box-trim: trim-both;
+      text-box-edge: cap alphabetic;
+    }
+  }
+
+  .door-shape {
+    display: block;
+    width: clamp(3.25rem, 11cqw, 9rem);
+    margin-top: 2.4cqw;
+  }
+
+  /* A heart out of bricks. */
+  .door-heart {
+    display: inline-block;
+    width: 1.05em;
+    height: 0.9em;
+    fill: var(--accent);
+    shape-rendering: crispEdges;
+  }
+
+  /* The picture of the whole stage, in the theme the page is in. */
+  .door-shot {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 2px solid var(--ink);
+  }
+
+  .door-shot-dark {
+    display: none;
+  }
+
+  :root[data-theme="dark"] {
+    & .door-shot-dark {
+      display: block;
+    }
+    & .door-shot-light {
+      display: none;
+    }
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      & .door-shot-dark {
+        display: block;
+      }
+      & .door-shot-light {
+        display: none;
+      }
+    }
+  }
+
+  .door-link {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+    &:hover {
+      color: var(--accent);
+    }
+  }
+
+  /* The part that plays, in the form on the front door: red, like on the stage. */
+  .brick-now {
+    color: var(--accent-ink);
+    background: var(--accent);
   }
 
   /* A change Claude made, in the chat, with its undo button. */

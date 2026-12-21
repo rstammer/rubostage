@@ -26,8 +26,8 @@ RSpec.describe "The login", type: :request do
       Rails.configuration.x.login = before
     end
 
-    it "sends a stranger to the login, whatever the page" do
-      [root_path, new_song_path, settings_path, controls_path, transport_path].each do |path|
+    it "sends a stranger to the login, whatever the page of the stage" do
+      [songs_path, new_song_path, settings_path, controls_path, transport_path].each do |path|
         get path
         expect(response).to redirect_to(new_user_session_path), path
       end
@@ -60,7 +60,7 @@ RSpec.describe "The login", type: :request do
       log_in(password: "not the password")
       expect(response).to have_http_status(:unprocessable_content)
       expect(response.body).to include("E-Mail oder Passwort stimmt nicht")
-      get root_path
+      get settings_path
       expect(response).to redirect_to(new_user_session_path)
     end
 
@@ -68,8 +68,10 @@ RSpec.describe "The login", type: :request do
       log_in
       delete destroy_user_session_path
       expect(response).to redirect_to(new_user_session_path)
-      get root_path
+      get settings_path
       expect(response).to redirect_to(new_user_session_path)
+      get root_path
+      expect(response.body).to include('data-controller="demo"')
     end
 
     it "opens no account to whoever asks for one" do

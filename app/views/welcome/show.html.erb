@@ -1,0 +1,128 @@
+<% content_for :title, "robostage – Wunsch rein, Band raus" %>
+<% content_for :head do %>
+  <meta name="description" content="robostage macht aus einem Songwunsch ein Play-Along: Eine KI schreibt Form und Akkorde, Sonic Pi spielt die Band, du spielst Gitarre und singst.">
+  <meta property="og:title" content="robostage – Wunsch rein, Band raus">
+  <meta property="og:description" content="Aus einem Songwunsch wird in Sekunden ein Play-Along. Made for street music.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="<%= image_url("stage-light.jpg") %>">
+<% end %>
+
+<% first = @showcase.steps.first %>
+
+<%# The stage as it looks while a song runs, played here without a sound:
+    the chords of the part in a row, the one that sounds turned inside out. %>
+<div data-controller="demo" data-demo-bpm-value="<%= @showcase.bpm %>" data-demo-beats-value="<%= @showcase.beats %>"
+     data-demo-steps-value="<%= @showcase.steps.to_json %>">
+  <section class="grille" aria-label="So sieht die Bühne aus, während ein Song läuft">
+    <div class="door pt-6 pb-8 sm:pt-8 sm:pb-12">
+      <div class="flex items-center justify-between gap-6">
+        <p class="text-xl opacity-80 sm:text-2xl" data-demo-target="part"><%= first[:part] %></p>
+        <p class="flex gap-2" aria-hidden="true">
+          <% @showcase.beats.times do |beat| %>
+            <span class="lamp size-4 <%= "lamp-on" if beat.zero? %>" data-demo-target="beat"></span>
+          <% end %>
+        </p>
+      </div>
+      <div class="door-charts mt-3 sm:mt-5">
+        <% @showcase.charts.each do |part, chords| %>
+          <ol class="door-chart" data-demo-target="row" data-part="<%= part %>" aria-label="<%= part %>" <%= "hidden" unless part == first[:part] %>>
+            <% chords.each_with_index do |chord, bar| %>
+              <li class="door-cell <%= "door-cell-now" if part == first[:part] && bar.zero? %>"
+                  data-demo-target="cell" data-part="<%= part %>" data-bar="<%= bar %>">
+                <p class="door-chord"><%= chord %></p>
+                <%= chord_diagram(chord, @showcase.shapes.fetch(chord), css: "door-shape") %>
+              </li>
+            <% end %>
+          </ol>
+        <% end %>
+      </div>
+    </div>
+  </section>
+
+  <div class="door flex flex-wrap items-start justify-between gap-x-10 gap-y-6 py-6">
+    <div>
+      <ol class="flex flex-wrap gap-2" aria-label="Ablauf">
+        <% @showcase.form.each_with_index do |name, position| %>
+          <li>
+            <button type="button" class="ring-button form-key <%= brick_class(@showcase.parts, name) %> <%= "brick-now" if position.zero? %>"
+                    data-demo-target="brick" data-action="demo#jump" data-position="<%= position %>"><%= name %></button>
+          </li>
+        <% end %>
+      </ol>
+      <p class="mt-3 max-w-xl text-muted">
+        So sieht die Bühne aus, während ein Song läuft, hier ohne Ton. Die Steine sind der Ablauf:
+        Antippen springt dorthin.
+      </p>
+    </div>
+    <p class="flex gap-4">
+      <button type="button" class="footswitch footswitch-go" data-action="demo#play">
+        <%= footswitch_cap(:play) %>Spielen
+      </button>
+      <button type="button" class="footswitch" data-action="demo#stop">
+        <%= footswitch_cap(:stop) %>Stopp
+      </button>
+    </p>
+  </div>
+</div>
+
+<section class="door pt-8 pb-4 sm:pt-14">
+  <h1 class="door-title">Wunsch rein, <br class="sm:hidden">Band raus.</h1>
+  <div class="mt-6 grid gap-x-12 gap-y-8 sm:mt-8 lg:grid-cols-12">
+    <p class="text-xl leading-snug sm:text-2xl lg:col-span-8">
+      Jemand wünscht sich einen Song. robostage schreibt in Sekunden das Blatt dazu
+      und lässt Sonic Pi die Band spielen: Bass, Schlagzeug, Fläche. Gitarre und Gesang bleiben bei dir.
+    </p>
+    <p class="flex flex-wrap content-start items-start gap-4 lg:col-span-4 lg:justify-end">
+      <a href="https://github.com/rstammer/robostage" class="ring-button button-go text-lg">Code auf GitHub</a>
+      <%= link_to "Anmelden", new_user_session_path, class: "ring-button text-lg" %>
+    </p>
+  </div>
+</section>
+
+<section class="door grid gap-x-12 gap-y-10 py-14 sm:py-20 md:grid-cols-3">
+  <div class="border-t-2 border-ink pt-4">
+    <h2 class="text-4xl sm:text-5xl">Der Wunsch</h2>
+    <p class="mt-3 text-lg leading-relaxed">
+      Song und Band nennen, mehr braucht es nicht. Eine KI schreibt Tonart, Tempo, Ablauf und Akkorde
+      aus dem Gedächtnis; was nicht stimmt, änderst du im Editor. Eigene Songs tippst du gleich selbst ein.
+    </p>
+  </div>
+  <div class="border-t-2 border-ink pt-4">
+    <h2 class="text-4xl sm:text-5xl">Das Blatt</h2>
+    <p class="mt-3 text-lg leading-relaxed">
+      Der Akkord, der gerade klingt, steht groß und rot im Blick, daneben sein Griff und der Akkord,
+      der kommt. Wer den Text nicht im Kopf hat, lässt ihn mitlaufen oder stellt ihn ganz in die Mitte.
+    </p>
+  </div>
+  <div class="border-t-2 border-ink pt-4">
+    <h2 class="text-4xl sm:text-5xl">Die Band</h2>
+    <p class="mt-3 text-lg leading-relaxed">
+      Sonic Pi spielt Bass, Schlagzeug und Fläche, Teil für Teil arrangiert. Nochmal, Weiter und Schluss
+      liegen auf Tasten, damit die Hände an der Gitarre bleiben. Was einmal erzeugt ist, spielt auch ohne Netz.
+    </p>
+  </div>
+</section>
+
+<section class="door pb-14 sm:pb-20">
+  <%# One shot per theme; the stylesheet shows the one that fits. %>
+  <% %w[light dark].each do |theme| %>
+    <%= image_tag "stage-#{theme}.jpg", width: 2000, height: 1533, loading: "lazy", class: "door-shot door-shot-#{theme}",
+          alt: "Die ganze Bühne: links das Repertoire, in der Mitte der laufende Akkord mit Griffbild, Fußschaltern und dem Ablauf als farbige Steine, rechts der Chat, über den eine KI den Song auf Zuruf ändert" %>
+  <% end %>
+</section>
+
+<section class="border-t-2 border-ink">
+  <div class="door grid gap-x-12 gap-y-8 py-14 sm:py-20 lg:grid-cols-12">
+    <h2 class="text-5xl leading-[0.95] sm:text-7xl lg:col-span-5">Bau dir deine eigene Bühne.</h2>
+    <div class="lg:col-span-7">
+      <p class="text-xl leading-snug sm:text-2xl">
+        Hier steht eine einzelne Bühne, und anmelden kann sich nur, wer auf ihr spielt.
+        Deine eigene läuft auf deinem Laptop: Du brauchst Ruby, Sonic Pi 5 und für neue Wünsche eine KI.
+      </p>
+      <p class="mt-8 flex flex-wrap gap-4">
+        <a href="https://github.com/rstammer/robostage" class="ring-button button-go text-lg">Code auf GitHub</a>
+        <a href="https://github.com/rstammer/robostage#getting-started" class="ring-button text-lg">So richtest du sie ein</a>
+      </p>
+    </div>
+  </div>
+</section>

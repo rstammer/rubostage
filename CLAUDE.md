@@ -168,7 +168,8 @@ Stripes, ein Schuss Lego. Muss funktional bleiben und darf nicht trashig wirken.
   Höhe passen; der Text bricht nur an Leerzeilen.
 - Die Klassen heißen noch nach dem Amp (`grille`, `footswitch`, `lamp`, `silk`).
 - **Schrift: DIN Condensed** (Titel, Akkorde) + **DIN Alternate** (Text),
-  Systemschriften, weil offline. Keine Webfonts.
+  Systemschriften, weil offline. Geräte ohne DIN (Windows, Android) bekommen
+  **Barlow** aus `app/assets/fonts/` (OFL, liegt bei), nie aus dem Netz.
 - **Tonarten und Akkorde nie in Versalien**: aus „Gm" wird sonst „GM", Moll
   wird Dur. Kleine Beschriftungen stehen deshalb ohne `uppercase`.
 
@@ -231,6 +232,16 @@ zurück), `bin/docker-entrypoint` startet vor dem Server den Wächter.
   an oder setzt ein neues Passwort (`User.keep`). Rate-Limit nach Adresse,
   nicht nach Konto. Auch die Cable-Verbindung fragt dann nach dem Nutzer;
   `/up` und der MCP-Endpunkt (eigenes Token) bleiben frei.
+- **Landing-Page** (`WelcomeController`, Layout `welcome`, `Showcase`):
+  Ist der Login an, sieht ein Fremder unter `/` die Seite statt des Logins
+  (Routen-Constraint über Warden); wer angemeldet ist, und jeder auf dem
+  Laptop, landet im Repertoire. Eine eigene Adresse hat die Seite nicht;
+  lokal ansehen mit `LOGIN=1`. Oben spielt
+  der `demo`-Controller einen erfundenen Song stumm durch (`Showcase::SHEET`,
+  niemandes Song): die Akkorde des Teils in einer Reihe, der klingende als
+  weißes Feld. Der Controller erbt bewusst nicht von `ApplicationController`
+  (kein Login, keine Browser-Sperre). Die Screenshots der Seite sind die des
+  README (`app/assets/images/stage-*.jpg`).
 - **Ton im Browser:** Knopf „Ton“ in der Kontrollleiste (`stream`-Controller,
   WHEP), nur wenn `config.x.stream` gesetzt ist (`STREAM_URL` oder
   `STREAM_HOSTS`). Mit `STREAM_HOSTS` geht das Angebot des Browsers durch die
