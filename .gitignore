@@ -12,3 +12,10 @@
 /config/credentials/*.key
 /exports
 /examples/*/out/
+
+# Where the stage stands and what opens it: a server's address and its
+# secrets stay on the machine that deploys.
+/config/deploy.yml
+/.kamal/secrets
+/.kamal/secrets.*
+!/.kamal/secrets.example
